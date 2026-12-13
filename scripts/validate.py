@@ -87,7 +87,10 @@ def validate_files(release_tag: str = "") -> None:
     cursor = manifests[".cursor-plugin/plugin.json"]
     assert cursor["displayName"] == "SocialBu"
     assert cursor["description"] == plugin["description"]
-    assert cursor["author"] == plugin["author"]
+    assert cursor["author"] == {
+        "name": plugin["author"]["name"],
+        "email": plugin["author"]["email"],
+    }
     assert cursor["homepage"] == plugin["homepage"]
     assert cursor["repository"] == plugin["repository"]
     assert cursor["keywords"] == plugin["keywords"]

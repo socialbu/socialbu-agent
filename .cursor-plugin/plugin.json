@@ -5,8 +5,7 @@
   "description": "Schedule, publish, reply to, and delete posts and comments, and manage accounts, queues, analytics, automations, and social listening through SocialBu.",
   "author": {
     "name": "SocialBu",
-    "email": "support@socialbu.com",
-    "url": "https://socialbu.com"
+    "email": "support@socialbu.com"
   },
   "homepage": "https://socialbu.com/mcp-server",
   "repository": "https://github.com/socialbu/socialbu-agent",
