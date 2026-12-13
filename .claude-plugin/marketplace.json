@@ -6,12 +6,12 @@
   },
   "metadata": {
     "description": "Official SocialBu plugin for AI agents",
-    "version": "1.0.5"
+    "version": "1.0.6"
   },
   "plugins": [
     {
       "name": "socialbu",
-      "description": "Manage authorized SocialBu posts, accounts, queues, analytics, automations, curated content, media, and social listening.",
+      "description": "Schedule, publish, reply to and delete posts and comments on your connected social accounts through SocialBu.",
       "source": "./",
       "strict": false,
       "skills": ["./"]

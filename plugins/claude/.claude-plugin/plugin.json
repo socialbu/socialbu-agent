@@ -1,7 +1,7 @@
 {
   "name": "socialbu",
-  "version": "1.0.5",
-  "description": "Manage authorized SocialBu posts, accounts, queues, analytics, automations, curated content, media, and social listening.",
+  "version": "1.0.6",
+  "description": "Schedule, publish, reply to and delete posts and comments on your connected social accounts through SocialBu.",
   "author": {
     "name": "SocialBu",
     "email": "support@socialbu.com",
@@ -13,7 +13,8 @@
   "privacyPolicyUrl": "https://socialbu.com/about/privacy",
   "termsOfServiceUrl": "https://socialbu.com/about/terms",
   "repository": "https://github.com/socialbu/socialbu-agent",
+  "license": "MIT",
   "mcpServers": "./.mcp.json",
   "skills": ["./skills/socialbu", "./skills/social-media-calendar"],
-  "keywords": ["socialbu", "social-media", "scheduling", "analytics", "automation", "mcp"]
+  "keywords": ["socialbu", "social-media", "scheduling", "publishing", "inbox", "analytics", "automation", "mcp"]
 }

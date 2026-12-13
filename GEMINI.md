@@ -5,7 +5,7 @@ Use the `socialbu` MCP server for SocialBu work. Its runtime tool list is the so
 - Identify the target connected account before creating or changing content.
 - Use `get_post_options` when network-specific settings may apply.
 - Treat scheduling timestamps as UTC in `Y-m-d H:i:s` format.
-- Confirm that the request authorizes publishing, deletion, account disconnection, approval decisions, automation changes, or removal of listening data before performing those actions.
+- Confirm that the request authorizes publishing, sending a reply, message, or comment, deletion, account disconnection, approval decisions, automation changes, workspace or inbox assignment, or removal of listening data before performing those actions.
 - Return the real tool result. Do not invent posts, accounts, metrics, or successful mutations.
 
 Detailed workflows are in `skills/socialbu/SKILL.md` and its `references/` directory.

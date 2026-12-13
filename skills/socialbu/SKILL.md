@@ -1,6 +1,6 @@
 ---
 name: socialbu
-description: Schedule and publish social media posts through SocialBu. Use for connected accounts, drafts, publishing queues, analytics, automations, inbox conversations, and social listening. For an unconnected content calendar or editorial plan, use social-media-calendar instead.
+description: Schedule, publish, reply to, and delete social posts and comments through SocialBu. Use for connected accounts, drafts, publishing queues, inbox replies, analytics, automations, and social listening. For an unconnected content calendar or editorial plan, use social-media-calendar instead.
 metadata:
   openclaw:
     homepage: https://socialbu.com/mcp-server
@@ -42,7 +42,7 @@ For a content calendar or draft plan before connecting an account, use the separ
 
 - Use `get_post_options` before creating or materially changing a post when network-specific options may apply.
 - Interpret every scheduling timestamp as UTC in `Y-m-d H:i:s` format. Convert from the user's timezone when needed.
-- Do not publish, delete, disconnect an account, approve or reject a post, change an automation, or remove listening data unless the user's request authorizes that action.
+- Do not publish, send a reply, message, or comment, delete, disconnect an account, approve or reject a post, change an automation, create a workspace, move an account, assign an inbox conversation, or remove listening data unless the user's request authorizes that action.
 - If the user already gave clear authorization and the target is unambiguous, proceed without asking them to repeat it.
 - Verify the destination account, content, media, scheduled time, and requested post state before a consequential action.
 - Return the actual SocialBu result. Never invent a post, account, metric, publish result, or successful mutation.

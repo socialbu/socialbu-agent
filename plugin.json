@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "socialbu",
-  "version": "1.0.5",
-  "description": "Manage authorized SocialBu posts, accounts, queues, analytics, automations, curated content, media, and social listening through AI agents.",
+  "version": "1.0.6",
+  "description": "Schedule, publish, reply to, and delete posts and comments, and manage accounts, queues, analytics, automations, and social listening through SocialBu.",
   "author": {
     "name": "SocialBu",
     "email": "support@socialbu.com",
@@ -16,7 +16,7 @@
       "interface": {
         "displayName": "SocialBu",
         "shortDescription": "Manage your social media",
-        "longDescription": "Create and schedule posts, inspect connected accounts, work with queues, review analytics, manage automations, browse curated content, and handle social listening items in an authorized SocialBu workspace.",
+        "longDescription": "Create, schedule, and publish posts, send inbox replies and comments, and delete posts, comments, or a connected account in an authorized SocialBu workspace. It can also manage queues, automations, analytics, and social listening. No tool takes payment or changes team roles. Connecting an account returns a link you finish in the browser.",
         "developerName": "SocialBu",
         "category": "Productivity",
         "capabilities": ["Read", "Write"],
