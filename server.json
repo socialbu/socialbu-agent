@@ -2,12 +2,12 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.socialbu/socialbu",
   "title": "SocialBu",
-  "description": "Manage SocialBu posts, accounts, queues, analytics, automations, media, and listening.",
+  "description": "Schedule, publish, reply to, and delete posts and comments on connected SocialBu accounts.",
   "repository": {
     "url": "https://github.com/socialbu/socialbu-agent",
     "source": "github"
   },
-  "version": "1.0.5",
+  "version": "1.0.6",
   "remotes": [
     {
       "type": "streamable-http",

@@ -30,7 +30,7 @@ npx skills add socialbu/socialbu-agent
 
 Choose the skill for the task:
 
-- [Social Media Scheduler by SocialBu](skills/socialbu): schedule and publish posts, manage connected accounts and queues, and review results through SocialBu.
+- [Social Media Scheduler by SocialBu](skills/socialbu): schedule, publish, reply to, and delete posts, manage connected accounts and queues, and review results through SocialBu.
 - [Social Media Content Calendar by SocialBu](skills/social-media-calendar): turn a brief into a calendar with platform-specific drafts. Planning works without an account; saving or scheduling posts uses SocialBu.
 
 Connect the MCP URL as well when using SocialBu tools if the client does not install bundled MCP servers from `mcp.json`. A SocialBu account is required for those tools; continued use after the 7-day free trial requires a [paid plan](https://socialbu.com/pricing).
@@ -81,13 +81,17 @@ See [client setup instructions](docs/clients.md) for ChatGPT, Codex, Cursor, Git
 
 ## What agents can do
 
-- Inspect connected accounts and teams
-- Create drafts, schedule posts, update posts, and publish on request
-- Work with custom publishing queues and media uploads
-- Read account and post analytics
-- Inspect and enable or disable automations
-- Browse curated content
-- Read, archive, restore, and delete saved Listen items
+On the accounts you connect, the hosted server can:
+
+- Inspect connected accounts, teams, posts, queues, analytics, and listening results
+- Create drafts, schedule posts, update posts, and request publication
+- Send inbox replies, direct messages, and comments where the network allows it
+- Delete posts, queue items, comments (where the network allows), listening data, and a connected account
+- Hide or restore comments, and archive or restore saved Listen items
+- Work with custom publishing queues, media uploads, and automations (new automations start off)
+- Create a workspace, move an account you own into it, and assign an inbox conversation to a teammate who already has inbox access
+
+No tool takes a payment or changes a subscription or a teammate's role. Some lookups and video briefs spend plan credits. Connecting an account only returns a link you finish in the browser. The server cannot invite or remove team members.
 
 Available operations depend on the user's plan, permissions, teams, connected networks, and account types.
 
