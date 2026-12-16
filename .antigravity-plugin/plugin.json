@@ -1,0 +1,30 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "socialbu",
+  "displayName": "SocialBu",
+  "version": "1.0.6",
+  "description": "Schedule, publish and reply to social media posts, and manage accounts, queues, analytics, automations and social listening through SocialBu.",
+  "logo": "assets/icon.png",
+  "suggestedPrompts": [
+    "Show my connected SocialBu accounts.",
+    "Create a SocialBu draft for my selected account.",
+    "Summarize my recent SocialBu performance."
+  ],
+  "author": {
+    "name": "SocialBu",
+    "email": "support@socialbu.com",
+    "url": "https://socialbu.com"
+  },
+  "homepage": "https://socialbu.com/mcp-server",
+  "repository": "https://github.com/socialbu/socialbu-agent",
+  "license": "MIT",
+  "keywords": [
+    "socialbu",
+    "social-media",
+    "scheduling",
+    "publishing",
+    "analytics",
+    "automation",
+    "mcp"
+  ]
+}
