@@ -97,9 +97,8 @@ def validate_files(release_tag: str = "") -> None:
     assert cursor["license"] == "MIT"
     assert cursor["logo"] == "assets/logo.svg"
     assert (ROOT / cursor["logo"]).is_file(), "Missing Cursor logo"
-    assert cursor["skills"] == ["./skills/socialbu", "./skills/social-media-calendar"]
-    for skill_path in cursor["skills"]:
-        assert (ROOT / skill_path / "SKILL.md").is_file(), f"Missing Cursor skill: {skill_path}"
+    skills = sorted(f"./skills/{path.parent.name}" for path in ROOT.glob("skills/*/SKILL.md"))
+    assert sorted(cursor["skills"]) == skills, "Cursor skills do not match skills/"
     assert cursor["mcpServers"] == "./mcp.json"
     assert (ROOT / cursor["mcpServers"]).is_file(), "Missing Cursor MCP config"
     interface = plugin["extensions"]["com.openai"]["interface"]
