@@ -76,7 +76,7 @@ Add the remote server in Cursor settings, or save the following as `.cursor/mcp.
 }
 ```
 
-Cursor supports Streamable HTTP with OAuth. Use **Settings → Tools & MCP** to authenticate or inspect the connection. Cursor also understands the portable `plugin.json` and `mcp.json` in this repository when installed as an Agent Plugin.
+Cursor supports Streamable HTTP with OAuth. Use **Settings → Tools & MCP** to authenticate or inspect the connection. The Cursor Marketplace manifest is `.cursor-plugin/plugin.json`. It lists the two skills and points `mcpServers` at `mcp.json`, which is `https://socialbu.com/mcp`. The root `plugin.json` remains the portable Agent Plugin manifest.
 
 ### Claude Code
 

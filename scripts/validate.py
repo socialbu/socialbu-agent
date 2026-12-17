@@ -35,6 +35,7 @@ def validate_files(release_tag: str = "") -> None:
             ".claude-plugin/marketplace.json",
             ".grok-plugin/plugin.json",
             ".grok-plugin/marketplace.json",
+            ".cursor-plugin/plugin.json",
         )
     }
 
@@ -47,6 +48,7 @@ def validate_files(release_tag: str = "") -> None:
         ".codex-plugin/plugin.json",
         ".claude-plugin/plugin.json",
         ".grok-plugin/plugin.json",
+        ".cursor-plugin/plugin.json",
     ):
         assert manifests[path]["version"] == version, f"Version mismatch in {path}"
 
@@ -59,6 +61,7 @@ def validate_files(release_tag: str = "") -> None:
         ".codex-plugin/plugin.json",
         ".claude-plugin/plugin.json",
         ".grok-plugin/plugin.json",
+        ".cursor-plugin/plugin.json",
     ):
         assert manifests[path]["name"] == "socialbu", f"Plugin name mismatch in {path}"
 
@@ -81,6 +84,23 @@ def validate_files(release_tag: str = "") -> None:
     assert manifests[".grok-plugin/plugin.json"]["mcpServers"]["socialbu"]["url"] == MCP_URL
 
     plugin = manifests["plugin.json"]
+    cursor = manifests[".cursor-plugin/plugin.json"]
+    assert cursor["displayName"] == "SocialBu"
+    assert cursor["description"] == plugin["description"]
+    assert cursor["author"] == {
+        "name": plugin["author"]["name"],
+        "email": plugin["author"]["email"],
+    }
+    assert cursor["homepage"] == plugin["homepage"]
+    assert cursor["repository"] == plugin["repository"]
+    assert cursor["keywords"] == plugin["keywords"]
+    assert cursor["license"] == "MIT"
+    assert cursor["logo"] == "assets/logo.svg"
+    assert (ROOT / cursor["logo"]).is_file(), "Missing Cursor logo"
+    skills = sorted(f"./skills/{path.parent.name}" for path in ROOT.glob("skills/*/SKILL.md"))
+    assert sorted(cursor["skills"]) == skills, "Cursor skills do not match skills/"
+    assert cursor["mcpServers"] == "./mcp.json"
+    assert (ROOT / cursor["mcpServers"]).is_file(), "Missing Cursor MCP config"
     interface = plugin["extensions"]["com.openai"]["interface"]
     for field in ("displayName", "shortDescription"):
         assert 0 < len(interface[field]) <= 30, f"Invalid OpenAI listing length: {field}"
