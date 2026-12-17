@@ -25,7 +25,7 @@ The SocialBu server can take real actions on the social accounts you connect. In
 
 **Other changes.** It can update account settings such as display name, link shortening and AI writing instructions (`update_account`). It can update a workspace's business details, branding and AI writing instructions (`update_team_context`). It can change an inbox conversation's status or mark it read. It can reject a workspace content suggestion. It can create and update listening streams and archive their items. It can upload media, request text post suggestions, and create a curated video brief. It can report a missing capability to SocialBu (`get_more_tools`).
 
-**Read-only.** Listing accounts, teams, posts, queues, inbox conversations, analytics, curated content, public profiles and video hooks does not change your accounts or content. A fresh public-profile or public-post lookup can spend a plan credit.
+**Read-only.** Listing accounts, teams, posts, queues, inbox conversations, analytics, curated content, public profiles and examples of video openings does not change your accounts or content. A fresh public-profile or public-post lookup can spend a plan credit.
 
 ## Safety
 

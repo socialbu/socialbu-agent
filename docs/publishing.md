@@ -45,4 +45,4 @@ These channels require a form, external pull request, account verification, atte
 
 Keep reviewer credentials in the submission portals, never in the repository or release ZIP.
 
-The Claude folder contains only the instructions, remote MCP configuration, license, and listing assets. Run `python scripts/sync_claude_package.py` before committing shared skill or manifest updates; CI rejects an out-of-date folder or unexpected files. Submit `plugins/claude` on `main`, not the repository root, which also contains development scripts and other clients' packaging.
+The Claude folder contains skill instructions, the inline remote MCP configuration, a license, and listing assets. For a Claude Directory release, bump the version in `plugins/claude/.claude-plugin/plugin.json`. Run `python scripts/sync_claude_package.py` after shared skill or manifest changes. CI rejects stale content and unexpected files. Submit `plugins/claude` on `main`.

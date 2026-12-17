@@ -14,9 +14,7 @@ Schedule and publish posts, manage your connected accounts and publishing queues
 
 Connect the hosted MCP server at `https://socialbu.com/mcp` using Streamable HTTP and OAuth. Complete authorization in the user's browser on SocialBu. Keep passwords and access tokens out of chat and configuration files.
 
-In OpenClaw, open **Settings → MCP**, add `socialbu` with that URL and the Streamable HTTP transport, and set `auth` to `oauth` in the scoped configuration editor. Select **Sign in**, complete authorization, then check the connection. Follow the [OpenClaw MCP connection guide](https://docs.openclaw.ai/tools/mcp) if the installed version uses different controls.
-
-A SocialBu account is required. SocialBu offers a 7-day free trial; continued use requires a [paid plan](https://socialbu.com/pricing). Installing this skill supplies instructions; connect the MCP server separately if the client does not install it from the package.
+A SocialBu account is required. SocialBu offers a 7-day free trial. Continued use requires a [paid plan](https://socialbu.com/pricing).
 
 ## Establish context
 
@@ -29,7 +27,7 @@ A SocialBu account is required. SocialBu offers a 7-day free trial; continued us
 
 For a request such as "schedule these posts next week", read [references/publishing.md](references/publishing.md). Resolve the account and timezone, check existing scheduled posts, prepare each destination's content and media, and create only the posts the user authorized. Return their actual IDs, states, and local schedule times.
 
-For a content calendar or draft plan before connecting an account, use the separate `social-media-calendar` skill when it is installed.
+For a content calendar or draft plan before connecting an account, use the `social-media-calendar` skill.
 
 ## Choose the relevant workflow
 
