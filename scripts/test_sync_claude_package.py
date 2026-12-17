@@ -27,7 +27,9 @@ class ClaudePackageTest(unittest.TestCase):
     def test_package_matches_sources_and_loads_components(self):
         sync_package(self.root, check=True)
         manifest = json.loads((self.package / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
-        self.assertTrue((self.package / manifest["mcpServers"]).is_file())
+        self.assertEqual(manifest["mcpServers"], {
+            "socialbu": {"type": "http", "url": "https://socialbu.com/mcp"},
+        })
         for skill in manifest["skills"]:
             self.assertTrue((self.package / skill / "SKILL.md").is_file())
         self.assertTrue((self.package / "skills/socialbu/references/publishing.md").is_file())
@@ -42,7 +44,7 @@ class ClaudePackageTest(unittest.TestCase):
         self.assertEqual(source.read_bytes(), (self.package / "skills/socialbu/SKILL.md").read_bytes())
 
     def test_unexpected_files_are_rejected(self):
-        for filename in ("build.py", "logo.svg", "package.json"):
+        for filename in ("build.py", "logo.svg", "package.json", ".mcp.json"):
             with self.subTest(filename=filename):
                 unwanted = self.package / filename
                 unwanted.write_text("{}", encoding="utf-8")

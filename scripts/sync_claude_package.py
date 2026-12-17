@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -11,10 +12,17 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def sync_package(root: Path = ROOT, check: bool = False) -> None:
     package = root / "plugins/claude"
-    paths = [Path(name) for name in (".claude-plugin/plugin.json", ".mcp.json", "LICENSE", "assets/logo.png")]
+    manifest_path = Path(".claude-plugin/plugin.json")
+    manifest = json.loads((root / manifest_path).read_text(encoding="utf-8"))
+    # The directory can ship independently of the other client packages.
+    manifest["version"] = json.loads((package / manifest_path).read_text(encoding="utf-8"))["version"]
+    manifest["mcpServers"] = json.loads((root / ".mcp.json").read_text(encoding="utf-8"))["mcpServers"]
+
+    paths = [Path("LICENSE"), Path("assets/logo.png")]
     paths.extend(path.relative_to(root) for path in sorted((root / "skills").rglob("*.md")))
     expected = {path: (root / path).read_bytes() for path in paths}
-    # The listing README is Claude-specific; skills and connection settings are shared.
+    expected[manifest_path] = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    # The listing README is written for Claude.
     expected[Path("README.md")] = (package / "README.md").read_bytes()
     for path, content in expected.items():
         if path.suffix != ".png":

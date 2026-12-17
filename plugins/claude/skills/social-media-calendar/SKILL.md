@@ -29,9 +29,9 @@ Supply full copy for the requested deliverable. For a large calendar, keep the s
 
 ## Schedule through SocialBu when requested
 
-Connect only when the user asks to save drafts or schedule posts. Use `https://socialbu.com/mcp` with Streamable HTTP and OAuth. In OpenClaw, open **Settings → MCP**, add `socialbu` with that URL, choose Streamable HTTP, set `auth` to `oauth`, and select **Sign in**. Complete authorization in the browser on SocialBu. See the [OpenClaw MCP guide](https://docs.openclaw.ai/tools/mcp) if the installed version uses different controls. Keep passwords and tokens out of chat and configuration files.
+Connect only when the user asks to save drafts or schedule posts. Use `https://socialbu.com/mcp` with Streamable HTTP and OAuth. Complete authorization in the browser on SocialBu. Keep passwords and tokens out of chat and configuration files.
 
-A SocialBu account is required for this step. SocialBu offers a 7-day free trial; continued use requires a [paid plan](https://socialbu.com/pricing). Installing the skill alone does not connect an account. Planning and drafting remain available without that service.
+A SocialBu account is required for this step. SocialBu offers a 7-day free trial. Continued use requires a [paid plan](https://socialbu.com/pricing). Planning and drafting work without a SocialBu connection.
 
 Use the runtime MCP schemas as the source of truth:
 
