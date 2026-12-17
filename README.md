@@ -53,6 +53,10 @@ gemini extensions install https://github.com/socialbu/socialbu-agent
 
 Restart Gemini CLI after installation, then authorize SocialBu when prompted.
 
+### Claude web and desktop
+
+Open [SocialBu in the Claude directory](https://claude.ai/directory/socialbu), add the connector, and sign in to SocialBu to authorize access. See the [Claude setup guide](https://socialbu.com/integrations/claude) for the connection steps.
+
 ### Claude Code
 
 ```text

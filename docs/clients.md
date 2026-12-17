@@ -97,7 +97,11 @@ Run `/mcp` in Claude Code to complete OAuth authorization or inspect connection 
 
 ### Claude.ai and Claude Desktop
 
-Add `https://socialbu.com/mcp` as a custom connector from the connector settings available to your plan or organization. Organization administrators may need to add and enable it before members can connect their accounts.
+1. Open [SocialBu in the Claude directory](https://claude.ai/directory/socialbu) and add the connector.
+2. Sign in to SocialBu and authorize the connection.
+3. Enable SocialBu in your conversation and ask Claude to list your connected accounts.
+
+Your workspace administrator may need to enable the connector. For manual setup, add `https://socialbu.com/mcp` as a custom connector in Claude’s Connectors settings. See the [SocialBu Claude setup guide](https://socialbu.com/integrations/claude).
 
 ### Gemini CLI
 
