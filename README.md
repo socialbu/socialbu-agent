@@ -33,7 +33,7 @@ Choose the skill for the task:
 - [Social Media Scheduler by SocialBu](skills/socialbu): schedule, publish, reply to, and delete posts, manage connected accounts and queues, and review results through SocialBu.
 - [Social Media Content Calendar by SocialBu](skills/social-media-calendar): turn a brief into a calendar with platform-specific drafts. Planning works without an account; saving or scheduling posts uses SocialBu.
 
-Connect the MCP URL as well when using SocialBu tools if the client does not install bundled MCP servers from `mcp.json`. A SocialBu account is required for those tools; continued use after the 7-day free trial requires a [paid plan](https://socialbu.com/pricing).
+Connect the MCP URL as well when using SocialBu tools if the client does not install bundled MCP servers from `mcp.json`. A SocialBu account is required for those tools. The Free plan includes basic MCP (connect accounts, create drafts or posts within Free limits). [Paid plans](https://socialbu.com/pricing) add monthly MCP credits.
 
 ### OpenClaw
 

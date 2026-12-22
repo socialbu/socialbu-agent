@@ -14,7 +14,7 @@ Schedule and publish posts, manage your connected accounts and publishing queues
 
 Connect the hosted MCP server at `https://socialbu.com/mcp` using Streamable HTTP and OAuth. Complete authorization in the user's browser on SocialBu. Keep passwords and access tokens out of chat and configuration files.
 
-A SocialBu account is required. SocialBu offers a 7-day free trial. Continued use requires a [paid plan](https://socialbu.com/pricing).
+A SocialBu account is required. The Free plan includes basic MCP (connect accounts, create drafts or posts within Free limits). [Paid plans](https://socialbu.com/pricing) add monthly MCP credits.
 
 ## Establish context
 
