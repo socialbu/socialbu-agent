@@ -25,6 +25,23 @@ git push origin v1.1.0
 
 For an existing tag, use **Actions → Release agent package → Run workflow**. Leave Registry publishing off for a validation-only run.
 
+## Skill directories
+
+Skills need no version tag. They ship from `main`:
+
+- **skills.sh** and the plugin marketplaces read this repository. A skill merged to `main` is installable with `npx skills add socialbu/socialbu-agent` without another step.
+- **ClawHub** is a registry, so `.github/workflows/publish-skills.yml` publishes to it. Every push to `main` that changes `skills/` validates the package and then publishes each skill folder under the `socialbu` owner. ClawHub skips a skill whose content is unchanged, starts a new skill at `1.0.0`, and gives a changed skill the next patch version. A pull request that touches `skills/` runs the same job as a dry run and publishes nothing.
+
+Publishing needs one repository secret, `CLAWHUB_TOKEN`: a ClawHub API token for an account that can publish for the `socialbu` owner. Sign in with `clawhub login`, then store the token without printing it:
+
+```bash
+clawhub token | gh secret set CLAWHUB_TOKEN --repo socialbu/socialbu-agent
+```
+
+Without the secret, the dry run on pull requests still works and the publish on `main` fails with a message that names the missing token.
+
+A skill first published without categories is listed under Other. Set categories and topics once, from the skill's settings page on ClawHub or with **Actions → Publish skills to ClawHub → Run workflow**. The workflow inputs apply to every skill and republish all of them, so leave them empty on ordinary runs.
+
 ## Registry identity
 
 `io.github.socialbu/socialbu` version `1.0.0` was published on October 3, 2026. The older `io.github.usamaejaz/socialbu-mcp` listing is hidden from discovery with a migration message; its historical metadata remains available. Both records point to `https://socialbu.com/mcp`.
