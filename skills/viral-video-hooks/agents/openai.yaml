@@ -1,0 +1,8 @@
+interface:
+  display_name: "Viral Video Hooks by SocialBu"
+  short_description: "Add a scroll-stopping opening"
+  brand_color: "#0557F0"
+  default_prompt: "Use $viral-video-hooks to find a hook for my video and edit it onto the start."
+
+policy:
+  allow_implicit_invocation: true

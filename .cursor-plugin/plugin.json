@@ -12,6 +12,6 @@
   "license": "MIT",
   "keywords": ["socialbu", "social-media", "scheduling", "publishing", "analytics", "automation", "mcp"],
   "logo": "assets/logo.svg",
-  "skills": ["./skills/socialbu", "./skills/social-media-calendar", "./skills/social-content-repurposing", "./skills/post-short-videos", "./skills/social-media-report", "./skills/social-inbox-triage", "./skills/daily-social-brief"],
+  "skills": ["./skills/socialbu", "./skills/social-media-calendar", "./skills/viral-video-hooks", "./skills/green-screen-memes"],
   "mcpServers": "./mcp.json"
 }

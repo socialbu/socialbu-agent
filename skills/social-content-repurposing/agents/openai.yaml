@@ -1,7 +1,0 @@
-interface:
-  display_name: "Content Repurposing by SocialBu"
-  short_description: "Turn one piece of content into posts for every network"
-  default_prompt: "Use $social-content-repurposing to turn this article into separate posts for LinkedIn, X, Instagram, and Threads, each written for that network."
-
-policy:
-  allow_implicit_invocation: true

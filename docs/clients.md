@@ -179,7 +179,7 @@ qwen extensions install socialbu/socialbu-agent
 
 ### OpenClaw
 
-Install the bundle with the skills and the SocialBu OAuth MCP configuration:
+Install the bundle with the scheduler and calendar skills and the SocialBu OAuth MCP configuration:
 
 ```bash
 openclaw plugins install clawhub:@socialbu/socialbu-agent

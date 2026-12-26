@@ -32,17 +32,20 @@ Choose the skill for the task:
 
 - [Social Media Scheduler by SocialBu](skills/socialbu): schedule, publish, reply to, and delete posts, manage connected accounts and queues, and review results through SocialBu.
 - [Social Media Content Calendar by SocialBu](skills/social-media-calendar): turn a brief into a calendar with platform-specific drafts. Planning works without an account; saving or scheduling posts uses SocialBu.
-- [Content Repurposing by SocialBu](skills/social-content-repurposing): turn one article, video, podcast, or update into separate posts written for each network. Writing works without an account; saving or scheduling posts uses SocialBu.
-- [Short Video Publisher by SocialBu](skills/post-short-videos): check finished clips against each account's limits, write the titles and captions, upload them, and schedule them to TikTok, Reels, Shorts, and other video-capable accounts.
-- [Social Media Report by SocialBu](skills/social-media-report): build a weekly or monthly performance report from real account data, with what worked and what to do next.
-- [Social Inbox Triage by SocialBu](skills/social-inbox-triage): sort comments, direct messages, and reviews, flag leads and complaints, draft replies, and send the ones you approve.
-- [Daily Social Brief by SocialBu](skills/daily-social-brief): a short read-only summary of what publishes today, what failed, and what is waiting for a reply or approval.
+- [Viral Video Hooks by SocialBu](skills/viral-video-hooks): find a scroll-stopping opening in a free clip library and edit it onto your TikTok, Reel, or Short. No account needed.
+- [Green Screen Memes by SocialBu](skills/green-screen-memes): put a meme on your video, or your screenshot on a billboard or phone inside a movie scene. No account needed.
+
+The two video skills need Python 3.9+ and [ffmpeg](https://ffmpeg.org/download.html) on your computer. Install one on its own with:
+
+```bash
+npx skills add socialbu/socialbu-agent --skill viral-video-hooks
+```
 
 Connect the MCP URL as well when using SocialBu tools if the client does not install bundled MCP servers from `mcp.json`. A SocialBu account is required for those tools. The Free plan includes basic MCP (connect accounts, create drafts or posts within Free limits). [Paid plans](https://socialbu.com/pricing) add monthly MCP credits.
 
 ### OpenClaw
 
-Install the Social Media Manager bundle, which includes the skills and the SocialBu OAuth MCP connection:
+Install the Social Media Manager bundle, which includes the scheduler and calendar skills and the SocialBu OAuth MCP connection:
 
 ```bash
 openclaw plugins install clawhub:@socialbu/socialbu-agent

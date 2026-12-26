@@ -22,12 +22,7 @@
   },
   "skills": [
     "./skills/socialbu",
-    "./skills/social-media-calendar",
-    "./skills/social-content-repurposing",
-    "./skills/post-short-videos",
-    "./skills/social-media-report",
-    "./skills/social-inbox-triage",
-    "./skills/daily-social-brief"
+    "./skills/social-media-calendar"
   ],
   "keywords": [
     "socialbu",

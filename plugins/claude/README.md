@@ -4,15 +4,10 @@
 
 Plan, schedule, publish and reply on your connected social media accounts from Claude, using SocialBu.
 
-The plugin connects Claude to SocialBu's hosted MCP server at `https://socialbu.com/mcp` and adds these skills:
+The plugin connects Claude to SocialBu's hosted MCP server at `https://socialbu.com/mcp` and adds two skills:
 
 - **Social Media Scheduler:** work with your connected accounts, drafts, scheduled posts, publishing queues, inbox, automations, social listening and analytics.
 - **Social Media Content Calendar:** turn a brief or existing content into a dated calendar with drafts for each network. Planning works without an account.
-- **Content Repurposing:** turn one article, video, podcast or update into separate posts written for each network. Writing works without an account.
-- **Short Video Publisher:** check finished clips against each account's limits, write titles and captions, upload them and schedule them to TikTok, Reels, Shorts and other video-capable accounts.
-- **Social Media Report:** build a weekly or monthly performance report from your account data.
-- **Social Inbox Triage:** sort comments, direct messages and reviews, draft replies, and send only the ones you approve.
-- **Daily Social Brief:** a read-only summary of what publishes today, what failed, and what is waiting for a reply or approval.
 
 ## What this plugin can do
 
@@ -50,8 +45,5 @@ Authorize SocialBu in your browser when Claude prompts you. Planning a calendar 
 - "Show my connected accounts and posts scheduled for next week."
 - "Save these approved captions as drafts for my selected account."
 - "Find unanswered comments on last week's posts and suggest replies. Don't send anything yet."
-- "Turn this blog post into separate posts for LinkedIn, X and Instagram, and save them as drafts."
-- "Schedule these five clips to TikTok, Instagram Reels and YouTube Shorts, one a day at 6 pm."
-- "Build last week's performance report for my connected accounts."
 
 [Setup guide](https://socialbu.com/mcp-server) · [Support](https://socialbu.com/contact) · [Privacy policy](https://socialbu.com/about/privacy) · [Terms](https://socialbu.com/about/terms)
