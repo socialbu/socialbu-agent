@@ -31,7 +31,7 @@ Supply full copy for the requested deliverable. For a large calendar, keep the s
 
 Connect only when the user asks to save drafts or schedule posts. Use `https://socialbu.com/mcp` with Streamable HTTP and OAuth. Complete authorization in the browser on SocialBu. Keep passwords and tokens out of chat and configuration files.
 
-A SocialBu account is required for this step. SocialBu offers a 7-day free trial. Continued use requires a [paid plan](https://socialbu.com/pricing). Planning and drafting work without a SocialBu connection.
+A SocialBu account is required for this step. The Free plan includes basic MCP (connect accounts, create drafts or posts within Free limits). [Paid plans](https://socialbu.com/pricing) add monthly MCP credits. Planning and drafting work without a SocialBu connection.
 
 Use the runtime MCP schemas as the source of truth:
 

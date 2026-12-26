@@ -1,0 +1,7 @@
+interface:
+  display_name: "Social Media Report by SocialBu"
+  short_description: "Weekly and monthly reports from real account data"
+  default_prompt: "Use $social-media-report to build last week's performance report for my connected accounts, compared with the week before."
+
+policy:
+  allow_implicit_invocation: true

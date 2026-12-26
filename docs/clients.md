@@ -76,7 +76,7 @@ Add the remote server in Cursor settings, or save the following as `.cursor/mcp.
 }
 ```
 
-Cursor supports Streamable HTTP with OAuth. Use **Settings → Tools & MCP** to authenticate or inspect the connection. The Cursor Marketplace manifest is `.cursor-plugin/plugin.json`. It lists the two skills and points `mcpServers` at `mcp.json`, which is `https://socialbu.com/mcp`. The root `plugin.json` remains the portable Agent Plugin manifest.
+Cursor supports Streamable HTTP with OAuth. Use **Settings → Tools & MCP** to authenticate or inspect the connection. The Cursor Marketplace manifest is `.cursor-plugin/plugin.json`. It lists the skills and points `mcpServers` at `mcp.json`, which is `https://socialbu.com/mcp`. The root `plugin.json` remains the portable Agent Plugin manifest.
 
 ### Claude Code
 
@@ -179,7 +179,7 @@ qwen extensions install socialbu/socialbu-agent
 
 ### OpenClaw
 
-Install the bundle with both skills and the SocialBu OAuth MCP configuration:
+Install the bundle with the skills and the SocialBu OAuth MCP configuration:
 
 ```bash
 openclaw plugins install clawhub:@socialbu/socialbu-agent

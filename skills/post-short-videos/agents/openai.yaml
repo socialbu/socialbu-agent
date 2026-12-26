@@ -1,0 +1,7 @@
+interface:
+  display_name: "Short Video Publisher by SocialBu"
+  short_description: "Schedule clips to TikTok, Reels, and Shorts"
+  default_prompt: "Use $post-short-videos to check these clips against each account's limits, write the titles and captions, and schedule one a day to TikTok, Instagram Reels, and YouTube Shorts."
+
+policy:
+  allow_implicit_invocation: true

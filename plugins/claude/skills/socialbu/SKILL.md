@@ -29,6 +29,14 @@ For a request such as "schedule these posts next week", read [references/publish
 
 For a content calendar or draft plan before connecting an account, use the `social-media-calendar` skill.
 
+When one of these jobs is the whole request and its skill is installed, use it:
+
+- `social-content-repurposing` to turn one article, video, or update into posts for several networks
+- `post-short-videos` to publish or schedule finished clips to TikTok, Reels, Shorts, and other video-capable accounts
+- `social-media-report` for a weekly or monthly performance report
+- `social-inbox-triage` to sort comments and messages and draft replies
+- `daily-social-brief` for a read-only summary of what needs attention today
+
 ## Choose the relevant workflow
 
 - For drafts, scheduling, publishing, approvals, deletion, and media, read [references/publishing.md](references/publishing.md).

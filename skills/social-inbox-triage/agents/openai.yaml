@@ -1,0 +1,7 @@
+interface:
+  display_name: "Social Inbox Triage by SocialBu"
+  short_description: "Sort comments and DMs, draft replies, send approved"
+  default_prompt: "Use $social-inbox-triage to go through unread comments and messages, flag leads and complaints, and draft replies for me to approve."
+
+policy:
+  allow_implicit_invocation: true

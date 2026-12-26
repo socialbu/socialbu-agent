@@ -11,7 +11,7 @@ from build_openclaw_bundle import ROOT, build_bundle
 
 
 class OpenClawBundleTest(unittest.TestCase):
-    def test_bundle_contains_both_skills_and_oauth_without_runtime_code(self):
+    def test_bundle_contains_every_skill_and_oauth_without_runtime_code(self):
         original = (ROOT / ".mcp.json").read_bytes()
         with tempfile.TemporaryDirectory() as temporary:
             with tarfile.open(build_bundle(Path(temporary)), "r:gz") as archive:
@@ -33,7 +33,7 @@ class OpenClawBundleTest(unittest.TestCase):
                         path = "package/" + source.relative_to(ROOT).as_posix()
                         self.assertIn(path, members)
                         self.assertEqual(source.read_bytes(), archive.extractfile(path).read())
-                self.assertEqual(2, len([name for name in members if name.endswith("/SKILL.md")]))
+                self.assertEqual(len(list((ROOT / "skills").glob("*/SKILL.md"))), len([name for name in members if name.endswith("/SKILL.md")]))
                 self.assertFalse(any(name.endswith((".py", ".js", ".ts")) or "/.github/" in name for name in members))
         self.assertEqual(original, (ROOT / ".mcp.json").read_bytes())
 
