@@ -265,6 +265,7 @@ def frame_sheet(path: Path, start: float = 0, length: float | None = None, name:
     if length <= 0:
         fail("--start is past the end of the video")
     tile, grid = ("240:426", "8x2") if video["width"] < video["height"] else ("426:240", "4x4")
+    step = max(1, int(length * FPS / 15.5))
     decoder, flatten = [], ""
     if video["alpha"]:
         decoder, flatten = CUTOUT_DECODER, "premultiply=inplace=1,"
@@ -276,7 +277,7 @@ def frame_sheet(path: Path, start: float = 0, length: float | None = None, name:
                      "box=1:boxcolor=black@0.7:boxborderw=5:x=6:y=6,")
         # A frame rate above the source repeats frames, which is harmless.
         ffmpeg(*decoder, "-ss", start, "-t", length, "-i", path.resolve(), "-an", "-vf",
-               f"fps={16 / length:.4f}:round=down,{flatten}format=yuv420p,scale={tile}:force_original_aspect_ratio=decrease,"
+               f"fps={FPS},select='not(mod(n,{step}))',{flatten}format=yuv420p,scale={tile}:force_original_aspect_ratio=decrease,"
                f"pad={tile}:-1:-1:gray,{stamp}tile={grid}", "-frames:v", 1, sheet, cwd=temporary)
     return sheet
 
@@ -329,6 +330,11 @@ def caption(text: str | None, place: str, folder: Path, start: float, end: float
 # Commands
 
 
+def cutout_size(box: tuple[int, int, int, int], share: float) -> tuple[float, float]:
+    scale = min(WIDTH * share / box[0], HEIGHT * min(share, 0.7) / box[1])
+    return box[0] * scale, box[1] * scale
+
+
 def search(args: argparse.Namespace) -> None:
     library = LIBRARIES[args.library]
     with ThreadPoolExecutor(4) as pool:
@@ -375,13 +381,21 @@ def get(args: argparse.Namespace) -> None:
     print(f"clip: {path}\nframes: {frame_sheet(path)}\nlength: {probe(path)['duration']:.1f}s\npage: {row['url']}")
     if row.get("sourceCredit"):
         print(f"source: {row['sourceCredit']}")
+    if webm:
+        clip = probe(path)
+        size = clip["width"], clip["height"]
+        box = visible_box(outlines(path, size, "alphaextract", *CUTOUT_DECODER), size)
+        if box:
+            width, height = cutout_size(box, 0.75)
+            print(f"cutout: {width:.0f}x{height:.0f} on the {WIDTH}x{HEIGHT} video at the default --size 0.75, standing on the bottom edge")
     if row.get("type") == "partial_screen":
         width, height = green_shape(track_corners(green_outlines(path)))
         print(f"green area: about {width:.0f}x{height:.0f}, a {width / height:.2f}:1 shape")
 
 
 def frames(args: argparse.Namespace) -> None:
-    print(f"frames: {frame_sheet(args.video, args.start, args.length, 'frames')}")
+    part = f"-{args.start:g}s-{args.length:g}s" if args.length else ""
+    print(f"frames: {frame_sheet(args.video, args.start, args.length, 'frames' + part)}")
 
 
 def report(output: Path, closer: float, *notes: str) -> None:
@@ -497,8 +511,8 @@ def meme(args: argparse.Namespace) -> None:
                *ENCODE, args.output.resolve(), cwd=temporary)
     notes = [f"clip on screen: {at:.1f}s to {end:.1f}s"]
     if not framed:
-        scale = min(room_width / box[0], room_height / box[1])
-        notes.append(f"clip covers: the bottom {box[1] * scale:.0f} of {HEIGHT} pixels, {box[0] * scale:.0f} wide")
+        width, height = cutout_size(box, args.size)
+        notes.append(f"clip covers: the bottom {height:.0f} of {HEIGHT} pixels, {width:.0f} wide")
     if at + length > total + 0.1 and not framed:
         notes.append(f"the clip needs {length:.1f}s and was cut short. Move --at earlier to show all of it")
     report(args.output, at, *notes)
@@ -542,7 +556,7 @@ def main() -> None:
         command.add_argument("-o", "--output", type=Path, required=True)
         command.add_argument("--start", type=float, default=0, help="second of the clip to start from")
         command.add_argument("--length", type=float, help="seconds of the clip to use")
-        command.add_argument("--text", help="on-screen text, at most four short lines, no emoji")
+        command.add_argument("--text", help="on-screen text, at most four short lines, no emoji. Use \\n for your own line breaks")
         command.add_argument("--text-at", choices=("top", "middle", "bottom"), default="top")
         command.add_argument("--fit", choices=("auto", "crop", "square", "blur"), default="auto",
                              help="how your video or image fills the screen: cropped, or whole or square over a blurred copy")

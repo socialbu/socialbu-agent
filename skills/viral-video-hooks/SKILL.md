@@ -72,14 +72,14 @@ A creator's handle on the picture is not a reason to crop it out. Keep it visibl
 
 ## Cut it
 
-End the hook where the tension peaks, before it resolves. That is usually 1.5 to 4 seconds. To pick the frame, look closer with `frames CLIP --start 4 --length 2`.
+End the hook at its peak and before the calm that follows. For a reaction or a build-up, that is just before the payoff. For a fail, it is the instant it goes wrong. That is usually 1.5 to 4 seconds. To pick the frame, look closer with `frames CLIP --start 4 --length 2`.
 
 ```bash
 python scripts/clips.py hook clips/hook-564.mp4 my-video.mp4 -o hook-b.mp4 --start 0.5 --length 2.5 --text "I showed her the invoice"
 ```
 
 - `--text` ties a clip of a stranger to the user's topic, so most hooks need it. Write what the viewer should believe is happening, in under eight words. Do not describe what is visible, and do not promise something the video does not deliver. No emoji.
-- `--text-at middle` or `bottom` moves the text off a face.
+- `--text-at` is `top`, `middle`, or `bottom`. Choose the one that is clear of the face on the frame sheet. `\n` inside the text sets a line break, so no word is left alone on a line.
 - `--video-start` sets where the user's video begins.
 - `--mute-hook` drops the hook's sound. Use it when the clip may contain music, because the apps can mute or block a video over it.
 - A wide video keeps its full picture over a blurred copy, which makes it small on a phone. `--fit square` or `--fit crop` makes it larger, and `--focus` from 0 (left) to 1 (right) chooses the part to keep. Use the full picture for screen recordings and anything with text near the edges.
@@ -90,9 +90,9 @@ The output is 1080x1920 at 30 fps with both parts at the same loudness.
 
 The command prints a sheet of the whole video and a close-up of the cut. Open both. Confirm that the text does not cover a face, the cut lands on the right moment, and the subject is not cropped out. Fix it and render again before showing it.
 
-You cannot hear the result. Ask the user to play it once with sound.
+You cannot hear the result. Ask the user to play it once with sound, and to replace any music they do not have the right to use with a track from the app.
 
-Give the user both videos, one sentence on what each opening does, and the page link of the library clip.
+Give the user both videos, one sentence on what each opening does, a caption to post with them, and the page link of the library clip.
 
 ## Rights
 

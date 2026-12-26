@@ -47,11 +47,16 @@ python scripts/clips.py get memes huh-cat-confused
 
 A screenshot shown as it is comes out too small to read on a phone. Before building:
 
-- Crop it to the part that carries the joke. `--fit square --focus 0` keeps the left side of a wide screenshot, and the readable lines should end above the cutout.
-- If the joke has steps, such as three errors in a row, reveal them one at a time. Make a short vertical background video with ffmpeg that adds each step, and time the last one to the moment the clip's emotion changes.
+- Crop it to the part that carries the joke and lay that out on a 1080x1920 background. Top text covers y 250 to 340 for one line and 92 more for each extra line of about 21 characters. `get` prints how tall the cutout stands from the bottom. Keep the readable part between them.
+- If the joke has steps, such as three errors in a row, reveal them one at a time and land the last one when the clip's emotion changes. Cover the later steps with boxes in the background color that disappear on time:
+
+  ```bash
+  ffmpeg -loop 1 -framerate 30 -t 6 -i layout.png -vf "drawbox=x=0:y=640:w=iw:h=140:color=white:t=fill:enable='lt(t,1.5)',drawbox=x=0:y=780:w=iw:h=140:color=white:t=fill:enable='lt(t,3)'" -pix_fmt yuv420p background.mp4
+  ```
+
 - For a `partial_screen` clip, `get` prints the shape of the green area. Make the picture that shape and keep its text large.
 
-Do not change what the user's screenshot says.
+Do not change the words in the user's screenshot. Cropping, enlarging, and wrapping a long line are fine.
 
 ## Build it
 
@@ -72,7 +77,7 @@ python scripts/clips.py meme clips/meme-better-call-saul-billboard-green.mp4 ad.
 - `--side left` or `right` and a smaller `--size` (the default is 0.75 of the width) move the cutout off the thing it is reacting to.
 - `--sound clip`, `background`, `both`, or `none` chooses what is heard. `both` lowers the user's sound while the meme plays.
 - `--start` and `--length` choose the part of the clip. Shorter is funnier. Two to six seconds is usually enough.
-- `--text` takes up to four short lines and no emoji. `--text-at middle` or `bottom` moves it.
+- `--text` takes up to four short lines and no emoji. `--text-at middle` or `bottom` moves it, and `\n` sets a line break.
 
 ## Check it
 
