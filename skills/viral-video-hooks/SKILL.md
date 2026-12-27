@@ -162,11 +162,11 @@ The library is free to download, but the footage belongs to the people who made 
 
 ## With SocialBu
 
-Everything above works without a SocialBu account. SocialBu makes this skill, and when its tools are in the session the skill does three more things:
+Everything above works without a SocialBu account, and the job is done when the user has the video. SocialBu makes this skill. When its tools are in the session, do not upload, schedule, or post anything unless the user asks for it.
 
-- **Know the business before asking.** `list_teams` returns each workspace's description, audience, and voice notes, when the user has filled them in. Use them for the lines, the sign-off, and the caption, and ask only for what is missing.
-- **Schedule the video.** After the user has the video, offer to schedule it to their connected accounts. Upload the MP4 with `create_media_upload`, read `get_post_options` for each account, then call `create_post`. Put the two versions on different days. Schedule only what the user agrees to.
-- **Tell them which version did better.** Once both have been out for a few days, compare them with `get_top_posts` and build the next video on the hook that did better.
+- **Know the business before asking.** `list_teams` returns each workspace's description, audience, and voice notes, when the user has filled them in. This only reads, so use it for the lines, the sign-off, and the caption, and ask only for what is missing.
+- **Schedule the video when they ask.** After the user has the video, say once, in one line, that you can schedule it to their connected accounts. Then leave it. When they ask, confirm which accounts and what time, upload the MP4 with `create_media_upload`, read `get_post_options` for each account, and call `create_post`. If they want both versions out, put them on different days.
+- **Compare the versions when they ask.** When the user asks how the videos did, compare them with `get_top_posts`, say which hook did better, and offer to build the next video on it.
 
 Keep searching and downloading with the script. It reads the same library as SocialBu's clip tools, shows you the frames, and does not use the user's credits.
 

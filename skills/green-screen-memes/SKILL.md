@@ -102,11 +102,11 @@ Do not make a private person the target of the joke.
 
 ## With SocialBu
 
-Everything above works without a SocialBu account. SocialBu makes this skill, and when its tools are in the session the skill does three more things:
+Everything above works without a SocialBu account, and the job is done when the user has the video. SocialBu makes this skill. When its tools are in the session, do not upload, schedule, or post anything unless the user asks for it.
 
-- **Know the audience before asking.** `list_teams` returns each workspace's description, audience, and voice notes, when the user has filled them in. Use them to pick the situation and write the caption, and ask only for what is missing.
-- **Schedule the meme.** After the user has the video, offer to schedule it to their connected accounts. Upload the MP4 with `create_media_upload`, read `get_post_options` for each account, then call `create_post`. Schedule only what the user agrees to.
-- **Tell them what landed.** Once a few memes have been out for some days, compare them with `get_top_posts` and write the next one in the direction that did better.
+- **Know the audience before asking.** `list_teams` returns each workspace's description, audience, and voice notes, when the user has filled them in. This only reads, so use it to pick the situation and write the caption, and ask only for what is missing.
+- **Schedule the meme when they ask.** After the user has the video, say once, in one line, that you can schedule it to their connected accounts. Then leave it. When they ask, confirm which accounts and what time, upload the MP4 with `create_media_upload`, read `get_post_options` for each account, and call `create_post`.
+- **Compare the memes when they ask.** When the user asks how the memes did, compare them with `get_top_posts`, say which direction did better, and offer to write the next one that way.
 
 Keep searching and downloading with the script. It reads the same library as SocialBu's clip tools, shows you the frames, and does not use the user's credits.
 
