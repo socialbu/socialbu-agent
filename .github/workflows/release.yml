@@ -30,8 +30,28 @@ jobs:
       release_tag: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
       live: true
 
-  release:
+  bundle:
     needs: validate
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.build.outputs.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+      - name: Build the OpenClaw bundle
+        id: build
+        run: |
+          python scripts/build_openclaw_bundle.py dist
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: openclaw-bundle
+          path: dist/*.tgz
+          if-no-files-found: error
+
+  release:
+    needs: [validate, bundle]
     if: github.event_name == 'push' || inputs.publish_registry == true
     runs-on: ubuntu-latest
     environment: mcp-registry-publish
@@ -73,12 +93,18 @@ jobs:
             gh release create "$RELEASE_TAG" "$archive" --verify-tag --generate-notes --title "SocialBu Agent Plugin $RELEASE_TAG"
           fi
 
+      - name: Download the OpenClaw bundle
+        if: github.event_name == 'push'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: openclaw-bundle
+          path: dist
+
       - name: Attach OpenClaw bundle to the GitHub Release
         if: github.event_name == 'push'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python scripts/build_openclaw_bundle.py dist
           bundle="dist/socialbu-agent-openclaw-${VERSION}.tgz"
           if ! gh release view "$RELEASE_TAG" --json assets --jq '.assets[].name' | grep -Fxq "$(basename "$bundle")"; then
             gh release upload "$RELEASE_TAG" "$bundle"
@@ -144,5 +170,25 @@ jobs:
             echo "- GitHub Release: automatic for new tags"
             echo "- Gemini CLI gallery: automatic discovery from the tag"
             echo "- Official MCP Registry: automatic when publishing is enabled"
+            echo "- ClawHub plugin: published by the next job for new tags"
             echo "- OpenAI, Claude, Cursor, xAI, and GitHub Copilot directories: manual review remains required"
           } >> "$GITHUB_STEP_SUMMARY"
+
+  clawhub:
+    # Runs after the release job, so the publisher's approval covers ClawHub too. A validation-only run is a dry run.
+    needs: [bundle, release]
+    if: always() && needs.bundle.result == 'success' && (needs.release.result == 'success' || needs.release.result == 'skipped')
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
+    uses: openclaw/clawhub/.github/workflows/package-publish.yml@833bc0d9e57dbde6d176a307f9048161b622c75d # v0.28.3
+    with:
+      package_artifact_name: openclaw-bundle
+      owner: socialbu
+      dry_run: ${{ github.event_name != 'push' }}
+      source_repo: ${{ github.repository }}
+      source_commit: ${{ needs.bundle.outputs.sha }}
+      source_ref: refs/tags/${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+    secrets:
+      clawhub_token: ${{ secrets.CLAWHUB_TOKEN }}
