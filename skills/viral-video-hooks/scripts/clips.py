@@ -5,7 +5,7 @@ Needs Python 3.9+ and ffmpeg with ffprobe. No account, API key, or Python packag
   clips.py search hooks "surprised reaction"      list matches and build a thumbnail sheet
   clips.py get hooks 564                          download one clip and build a frame sheet
   clips.py frames VIDEO --start 0 --length 1      look closely at part of any video
-  clips.py hook CLIP VIDEO -o out.mp4             put a hook in front of a video
+  clips.py cut HOOK@0+2 MINE.mp4 -o out.mp4       join parts of a hook and your clips into one video
   clips.py meme CLIP BACKGROUND -o out.mp4        put a green screen clip on a video or image
 """
 
@@ -257,15 +257,20 @@ def draws_text() -> bool:
     return font_file() is not None and " drawtext " in filters
 
 
-def frame_sheet(path: Path, start: float = 0, length: float | None = None, name: str = "sheet") -> Path:
-    """One image of 16 evenly spaced frames, each marked with its second, so a video can be checked by eye."""
+def frame_sheet(path: Path, start: float = 0, length: float | None = None, name: str = "sheet", picks: list[int] | None = None) -> Path:
+    """One image of frames marked with their second, so a video can be checked by eye: 16 evenly spaced, or the chosen ones."""
     sheet = path.with_name(f"{path.stem}.{name}.jpg").resolve()
     video = probe(path)
     length = min(length or 1e9, video["duration"] - start)
     if length <= 0:
         fail("--start is past the end of the video")
     tile, grid = ("240:426", "8x2") if video["width"] < video["height"] else ("426:240", "4x4")
-    step = max(1, int(length * FPS / 15.5))
+    if picks:
+        grid = f"{min(len(picks), 8)}x{-(-len(picks) // 8)}"
+    else:
+        last = max(0, int(length * FPS) - 2)
+        picks = sorted({round(index * last / 15) for index in range(16)})
+    chosen = "+".join(f"eq(n,{frame})" for frame in picks)
     decoder, flatten = [], ""
     if video["alpha"]:
         decoder, flatten = CUTOUT_DECODER, "premultiply=inplace=1,"
@@ -277,7 +282,7 @@ def frame_sheet(path: Path, start: float = 0, length: float | None = None, name:
                      "box=1:boxcolor=black@0.7:boxborderw=5:x=6:y=6,")
         # A frame rate above the source repeats frames, which is harmless.
         ffmpeg(*decoder, "-ss", start, "-t", length, "-i", path.resolve(), "-an", "-vf",
-               f"fps={FPS},select='not(mod(n,{step}))',{flatten}format=yuv420p,scale={tile}:force_original_aspect_ratio=decrease,"
+               f"fps={FPS},select='{chosen}',{flatten}format=yuv420p,scale={tile}:force_original_aspect_ratio=decrease,"
                f"pad={tile}:-1:-1:gray,{stamp}tile={grid}", "-frames:v", 1, sheet, cwd=temporary)
     return sheet
 
@@ -305,7 +310,7 @@ def fit_mode(choice: str, size: tuple[float, float], box: tuple[float, float] = 
     return "crop" if shapes[0] / shapes[1] > 0.78 else "blur"
 
 
-def caption(text: str | None, place: str, folder: Path, start: float, end: float) -> str:
+def caption(text: str | None, place: str, folder: Path, start: float, end: float, tag: str = "line", size: int = 72) -> str:
     """Text clear of the buttons and captions that the apps draw over a video."""
     if not text:
         return "null"
@@ -313,17 +318,64 @@ def caption(text: str | None, place: str, folder: Path, start: float, end: float
         fail("cannot draw --text. It needs an ffmpeg build with drawtext, and Arial, DejaVu Sans, or Liberation Sans")
     # Relative names avoid escaping drive letters inside a filter.
     shutil.copy(font_file(), folder / "font.ttf")
-    lines = [line for part in text.replace("\\n", "\n").split("\n") for line in (textwrap.wrap(part, 21) or [""])]
+    lines = [line for part in text.replace("\\n", "\n").split("\n") for line in (textwrap.wrap(part, 1512 // size) or [""])]
     if len(lines) > 4:
-        fail("--text is too long to read. Keep it under about 80 characters")
-    top = {"top": 250, "middle": 960 - 46 * len(lines), "bottom": 1480 - 92 * len(lines)}[place]
+        fail(f"this text is too long to read: {text}")
+    step = round(size * 1.28)
+    top = {"top": 250, "middle": 960 - step // 2 * len(lines), "bottom": 1480 - step * len(lines)}[place]
     filters = []
     for index, line in enumerate(lines):
-        (folder / f"line{index}.txt").write_text(line, encoding="utf-8")
+        (folder / f"{tag}{index}.txt").write_text(line, encoding="utf-8")
         filters.append(
-            f"drawtext=fontfile=font.ttf:textfile=line{index}.txt:expansion=none:fontsize=72:fontcolor=white:"
-            f"borderw=7:bordercolor=black:x=(w-text_w)/2:y={top + index * 92}:enable='between(t,{start:.3f},{end:.3f})'"
+            f"drawtext=fontfile=font.ttf:textfile={tag}{index}.txt:expansion=none:fontsize={size}:fontcolor=white:"
+            f"borderw={size // 10}:bordercolor=black:x=(w-text_w)/2:y={top + index * step}:enable='between(t,{start:.3f},{end:.3f})'"
         )
+    return ",".join(filters)
+
+
+def sound(path: Path, start: float = 0, length: float | None = None) -> list[tuple[float, float]]:
+    """The stretches of a file that are not silent, in seconds from start. Stands in for listening."""
+    source = probe(path)
+    length = min(length or 1e9, source["duration"] - start)
+    if not source["audio"] or length <= 0:
+        return []
+    log = ffmpeg("-ss", start, "-t", f"{length:.3f}", "-i", path, "-vn", "-af", "silencedetect=noise=-35dB:d=0.3", "-f", "null", "-", verbose=True)
+    begins = [max(0.0, float(value)) for value in re.findall(r"silence_start: (-?[\d.]+)", log)]
+    ends = [float(value) for value in re.findall(r"silence_end: (-?[\d.]+)", log)] + [length]
+    heard, at = [], 0.0
+    for begin, end in zip(begins + [length], ends + [length]):
+        if begin - at > 0.15:
+            heard.append((at, min(begin, length)))
+        at = end
+    return heard
+
+
+def heard(path: Path, start: float = 0, length: float | None = None) -> str:
+    return "sound: " + (", ".join(f"{start + begin:.1f}s to {start + end:.1f}s" for begin, end in sound(path, start, length)) or "none")
+
+
+def gain(path: Path) -> float:
+    """Decibels that bring a file to the loudness the apps play at, so a cut between two files does not jump."""
+    log = ffmpeg("-i", path, "-vn", "-af", "loudnorm=print_format=json", "-f", "null", "-", verbose=True)
+    measured = re.search(r'"input_i"\s*:\s*"(-?[\d.]+)"', log)
+    if not measured or float(measured.group(1)) < -60:
+        return 0.0
+    return max(-20.0, min(20.0, -14 - float(measured.group(1))))
+
+
+def spoken(words: str | None, path: Path, start: float, length: float, folder: Path, tag: str) -> str:
+    """Captions for what is said in a part, spread over the seconds that have sound."""
+    phrases = [phrase.strip() for phrase in (words or "").split("|") if phrase.strip()]
+    if not phrases:
+        return "null"
+    heard = sound(path, start, length)
+    at, end = (heard[0][0], heard[-1][1]) if heard else (0.0, length)
+    share = (end - at) / sum(len(phrase) + 2 for phrase in phrases)
+    filters = []
+    for index, phrase in enumerate(phrases):
+        until = end if index == len(phrases) - 1 else at + share * (len(phrase) + 2)
+        filters.append(caption(phrase, "bottom", folder, at, until, f"{tag}p{index}l", 60))
+        at = until
     return ",".join(filters)
 
 
@@ -344,6 +396,8 @@ def search(args: argparse.Namespace) -> None:
     # Take each search's best match first, so one broad search does not fill the sheet.
     merged = {row[library["key"]]: row for rank in range(args.limit) for matches in found for row in matches[rank:rank + 1]}
     rows = list(merged.values())[:max(args.limit, 12)]
+    if len(rows) < len(merged):
+        print(f"showing the best {len(rows)} of {len(merged)} different clips. Search fewer ideas at once to see more of each")
     if not rows:
         print("Try other plain words for the feeling, person, action, or object.")
         return
@@ -358,14 +412,18 @@ def search(args: argparse.Namespace) -> None:
     grid = -(-len(rows) // columns) * columns
     tile = "300:534" if args.library == "hooks" else "400:300"
     scale = f"scale={tile}:force_original_aspect_ratio=decrease,pad={tile}:-1:-1:gray,setsar=1"
-    parts = [f"[{index}:v]{scale}[t{index}]" for index in range(len(rows))]
+    number = ",drawtext=fontfile=font.ttf:text='{}':fontsize=30:fontcolor=yellow:box=1:boxcolor=black@0.7:boxborderw=5:x=6:y=6" if draws_text() else "{:.0}"
+    parts = [f"[{index}:v]{scale}{number.format(str(index + 1))}[t{index}]" for index in range(len(rows))]
     joined = "".join(f"[t{index}]" for index in range(len(rows)))
     slug = re.sub(r"[^a-z0-9]+", "-", " ".join(args.query).lower()).strip("-")[:40] or "search"
-    sheet = args.dir / f"search-{args.library}-{slug}.jpg"
-    inputs = [value for item in thumbnails for value in ("-i", item)]
-    ffmpeg(*inputs, "-filter_complex",
-           ";".join(parts) + f";{joined}concat=n={len(rows)}:v=1:a=0,tile={columns}x{grid // columns}", "-frames:v", 1, sheet)
-    print(f"\nThumbnails in the same order, left to right then down: {sheet}")
+    sheet = (args.dir / f"search-{args.library}-{slug}.jpg").resolve()
+    inputs = [value for item in thumbnails for value in ("-i", item.resolve())]
+    with tempfile.TemporaryDirectory() as temporary:
+        if draws_text():
+            shutil.copy(font_file(), Path(temporary) / "font.ttf")
+        ffmpeg(*inputs, "-filter_complex",
+               ";".join(parts) + f";{joined}concat=n={len(rows)}:v=1:a=0,tile={columns}x{grid // columns}", "-frames:v", 1, sheet, cwd=temporary)
+    print(f"\nThumbnails with the same numbers: {sheet}")
 
 
 def get(args: argparse.Namespace) -> None:
@@ -378,7 +436,7 @@ def get(args: argparse.Namespace) -> None:
     url = webm or row.get("mp4Url") or row["videoUrl"]
     name = f"{'hook' if args.library == 'hooks' else 'meme'}-{args.clip}{'-green' if row.get('type') == 'partial_screen' else ''}"
     path = download(url, args.dir / f"{name}.{'webm' if webm else 'mp4'}")
-    print(f"clip: {path}\nframes: {frame_sheet(path)}\nlength: {probe(path)['duration']:.1f}s\npage: {row['url']}")
+    print(f"clip: {path.as_posix()}\nframes: {frame_sheet(path)}\nlength: {probe(path)['duration']:.1f}s\n{heard(path)}\npage: {row['url']}")
     if row.get("sourceCredit"):
         print(f"source: {row['sourceCredit']}")
     if webm:
@@ -394,48 +452,70 @@ def get(args: argparse.Namespace) -> None:
 
 
 def frames(args: argparse.Namespace) -> None:
-    part = f"-{args.start:g}s-{args.length:g}s" if args.length else ""
-    print(f"frames: {frame_sheet(args.video, args.start, args.length, 'frames' + part)}")
+    window = f"-{args.start:g}s-{args.length:g}s" if args.length else ""
+    print(f"frames: {frame_sheet(args.video, args.start, args.length, 'frames' + window)}")
+    print(heard(args.video, args.start, args.length))
 
 
 def report(output: Path, closer: float, *notes: str) -> None:
     """Show the whole video and the seconds around the edit."""
-    print(f"video: {output}\nframes: {frame_sheet(output)}\nclose-up: {frame_sheet(output, max(0, closer - 0.8), 1.6, 'edit')}\nlength: {probe(output)['duration']:.1f}s, {WIDTH}x{HEIGHT}")
+    print(f"video: {output.as_posix()}\nframes: {frame_sheet(output)}\nclose-up: {frame_sheet(output, max(0, closer - 0.8), 1.6, 'edit')}\nlength: {probe(output)['duration']:.1f}s, {WIDTH}x{HEIGHT}")
     for note in notes:
         print(note)
 
 
-def hook(args: argparse.Namespace) -> None:
-    clip, video = probe(args.clip), probe(args.video)
-    if video["image"]:
-        fail("the main video is an image. Use a video file")
-    length = min(args.length or clip["duration"], clip["duration"] - args.start)
-    if length <= 0.3:
-        fail(f"--start is past the end of the {clip['duration']:.1f}s hook")
-    bars = bar_free_box(args.clip, "-ss", str(args.start), "-t", str(length))
-    size = bars[:2] if bars else (clip["width"], clip["height"])
-    own = args.clip.resolve() == args.video.resolve()  # The user's best moment, moved to the front.
-    rest = video["duration"] - args.video_start
-    if rest <= 0.3:
-        fail(f"--video-start is past the end of the {video['duration']:.1f}s video")
+def part(spec: str) -> tuple[Path, float, float | None]:
+    """One piece of the edit, written FILE, FILE@START, or FILE@START+LENGTH in seconds."""
+    path, start, length = re.fullmatch(r"(.+?)(?:@([\d.]+)(?:\+([\d.]+))?)?", spec).groups()
+    return Path(path).resolve(), float(start or 0), float(length) if length else None
+
+
+def cut(args: argparse.Namespace) -> None:
+    parts = [part(spec) for spec in args.parts]
+    if len(parts) < 2:
+        fail("give at least two parts, the hook first")
+    files = {path: probe(path) for path, _, _ in parts}
+    if any(source["image"] for source in files.values()):
+        fail("every part must be a video")
+    # The first file is the library hook. A cut made from one file is all the user's own footage.
+    opener = parts[0][0] if len(files) > 1 else None
+    bars = bar_free_box(opener) if opener else None
+    levels = {path: gain(path) if source["audio"] else 0.0 for path, source in files.items()}
+    says = {}
+    for number, words in args.say or []:
+        if not number.isdigit() or not 1 <= int(number) <= len(parts):
+            fail(f"--say {number}: there are {len(parts)} parts, counted from 1")
+        says[int(number) - 1] = words
     with tempfile.TemporaryDirectory() as temporary:
         folder = Path(temporary)
-        graph = [
-            fill(f"[0:v]{crop(bars)}", "[h]", WIDTH, HEIGHT, fit_mode(args.fit if own else "auto", size), args.focus if own else 0.5),
-            f"[h]fps={FPS},setpts=PTS-STARTPTS,{caption(args.text, args.text_at, folder, 0, length)},format=yuv420p[hv]",
-            fill("[1:v]", "[m]", WIDTH, HEIGHT, fit_mode(args.fit, (video["width"], video["height"])), args.focus),
-            f"[m]fps={FPS},setpts=PTS-STARTPTS,format=yuv420p[mv]",
-        ]
-        for index, source, seconds, name in ((0, clip, length, "ha"), (1, video, rest, "ma")):
-            shape = f"aresample=48000,aformat=channel_layouts=stereo,apad,atrim=0:{seconds:.3f},asetpts=PTS-STARTPTS[{name}]"
-            silent = not source["audio"] or (index == 0 and args.mute_hook)
-            # Both parts are brought to one loudness so the cut does not jump.
-            graph.append(f"anullsrc=r=48000:cl=stereo,{shape}" if silent else f"[{index}:a]loudnorm=I=-14:TP=-1.5:LRA=11,{shape}")
-        graph.append("[hv][ha][mv][ma]concat=n=2:v=1:a=1[v][a]")
-        ffmpeg("-ss", args.start, "-t", f"{length:.3f}", "-i", args.clip.resolve(),
-               "-ss", args.video_start, "-i", args.video.resolve(),
-               "-filter_complex", ";".join(graph), "-map", "[v]", "-map", "[a]", *ENCODE, args.output.resolve(), cwd=temporary)
-    report(args.output, length, f"cut to your video at: {length:.1f}s")
+        inputs, graph, joined, cuts = [], [], "", [0.0]
+        for index, (path, start, length) in enumerate(parts):
+            source, hooked = files[path], path == opener
+            count = int(min(length or 1e9, source["duration"] - start) * FPS + 0.5)
+            if count < 6:
+                fail(f"part {index + 1} starts at or past the end of the {source['duration']:.1f}s file")
+            length = count / FPS
+            size = bars[:2] if hooked and bars else (source["width"], source["height"])
+            titled = caption(args.text, args.text_at, folder, 0, length) if hooked or (not opener and index == 0) else "null"
+            graph += [
+                fill(f"[{index}:v]{crop(bars) if hooked else ''}", f"[f{index}]", WIDTH, HEIGHT,
+                     fit_mode("auto" if hooked else args.fit, size), 0.5 if hooked else args.focus),
+                f"[f{index}]fps={FPS},tpad=stop_mode=clone:stop_duration=1,trim=end_frame={count},setpts=PTS-STARTPTS,{titled},{spoken(says.get(index), path, start, length, folder, f's{index}')},format=yuv420p[v{index}]",
+            ]
+            shape = f"aresample=48000,aformat=channel_layouts=stereo,apad,atrim=0:{length:.3f},asetpts=PTS-STARTPTS[a{index}]"
+            silent = not source["audio"] or (hooked and args.mute_hook)
+            graph.append(f"anullsrc=r=48000:cl=stereo,{shape}" if silent else f"[{index}:a]volume={levels[path]:.1f}dB,{shape}")
+            inputs += ["-ss", start, "-t", f"{length + 0.1:.3f}", "-i", path]
+            joined += f"[v{index}][a{index}]"
+            cuts.append(cuts[-1] + count)
+        graph += [f"{joined}concat=n={len(parts)}:v=1:a=1[v][j]", "[j]alimiter=limit=0.84:level=0[a]"]
+        ffmpeg(*inputs, "-filter_complex", ";".join(graph), "-map", "[v]", "-map", "[a]", *ENCODE, args.output.resolve(), cwd=temporary)
+    cuts = cuts[1:-1]
+    pairs = [frame for at in cuts[:8] for frame in (at - 1, at)]
+    print(f"video: {args.output.as_posix()}\nframes: {frame_sheet(args.output)}")
+    print(f"cuts: {frame_sheet(args.output, name='cuts', picks=pairs)} shows the last frame before and the first frame after each cut, in pairs"
+          + (", for the first 8 cuts" if len(cuts) > 8 else ""))
+    print(f"cuts at: {', '.join(f'{at / FPS:.2f}s' for at in cuts)}\nlength: {probe(args.output)['duration']:.1f}s, {WIDTH}x{HEIGHT}")
 
 
 def meme(args: argparse.Namespace) -> None:
@@ -539,11 +619,11 @@ def main() -> None:
     viewer.add_argument("--start", type=float, default=0)
     viewer.add_argument("--length", type=float)
 
-    opener = commands.add_parser("hook", help="put a hook in front of a video")
-    opener.add_argument("clip", type=Path)
-    opener.add_argument("video", type=Path)
-    opener.add_argument("--mute-hook", action="store_true", help="drop the hook's own sound")
-    opener.add_argument("--video-start", type=float, default=0, help="second of your video to cut to")
+    editor = commands.add_parser("cut", help="join parts of a hook and your clips into one video, the hook first")
+    editor.add_argument("parts", nargs="+", metavar="FILE[@START[+LENGTH]]", help="the parts in playing order, with seconds to start at and to keep")
+    editor.add_argument("--mute-hook", action="store_true", help="drop the hook's own sound")
+    editor.add_argument("--say", nargs=2, action="append", metavar=("PART", "WORDS"),
+                        help="caption what is said in a part, counted from 1. Split phrases with |")
     overlay = commands.add_parser("meme", help="put a green screen clip on a video or image")
     overlay.add_argument("clip", type=Path)
     overlay.add_argument("background", type=Path)
@@ -552,10 +632,10 @@ def main() -> None:
     overlay.add_argument("--side", choices=("left", "center", "right"), default="center")
     overlay.add_argument("--sound", choices=("clip", "background", "both", "none"), default="both")
     overlay.add_argument("--inside", action="store_true", help="show the background inside the clip's green area")
-    for command in (opener, overlay):
+    overlay.add_argument("--start", type=float, default=0, help="second of the clip to start from")
+    overlay.add_argument("--length", type=float, help="seconds of the clip to use")
+    for command in (editor, overlay):
         command.add_argument("-o", "--output", type=Path, required=True)
-        command.add_argument("--start", type=float, default=0, help="second of the clip to start from")
-        command.add_argument("--length", type=float, help="seconds of the clip to use")
         command.add_argument("--text", help="on-screen text, at most four short lines, no emoji. Use \\n for your own line breaks")
         command.add_argument("--text-at", choices=("top", "middle", "bottom"), default="top")
         command.add_argument("--fit", choices=("auto", "crop", "square", "blur"), default="auto",
@@ -566,9 +646,9 @@ def main() -> None:
     for tool in ("ffmpeg", "ffprobe"):
         if not shutil.which(tool):
             fail(f"{tool} is not installed. macOS: brew install ffmpeg. Windows: winget install Gyan.FFmpeg. Linux: apt install ffmpeg")
-    if args.command in ("hook", "meme"):
+    if args.command in ("cut", "meme"):
         args.output.parent.mkdir(parents=True, exist_ok=True)
-    {"search": search, "get": get, "frames": frames, "hook": hook, "meme": meme}[args.command](args)
+    {"search": search, "get": get, "frames": frames, "cut": cut, "meme": meme}[args.command](args)
 
 
 if __name__ == "__main__":

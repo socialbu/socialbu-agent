@@ -31,18 +31,23 @@ class ClipsTest(unittest.TestCase):
         self.assertEqual("1080,1920", size)
         return output
 
+    def length(self, video):
+        return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(video)],
+                                    capture_output=True, text=True, check=True).stdout)
+
     def color(self, video, second, x, y):
         """The strongest channels of one pixel, such as "r" for red or "rgb" for white."""
         pixel = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(second), "-i", str(video), "-frames:v", "1",
                                 "-vf", f"format=rgb24,crop=1:1:{x}:{y}", "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
         return "".join(name for name, value in zip("rgb", pixel) if value > 150)
 
-    def test_hook_plays_first_and_loses_its_black_bars(self):
+    def test_parts_play_in_order_and_the_hook_loses_its_black_bars(self):
         hook = self.make("hook.mp4", f"color={RED}:s=180x240:r=30:d=2,pad=180:320:0:40:black")
-        video = self.make("video.mp4", f"color={BLUE}:s=180x320:r=30:d=2")
-        output = self.render("hook", hook, video, "--length", 1, "--text", "Wait for it")
-        self.assertEqual("r", self.color(output, 0.5, 40, 20))
-        self.assertEqual("b", self.color(output, 1.5, 40, 20))
+        video = self.make("video.mp4", f"color={BLUE}:s=180x320:r=30:d=3")
+        output = self.render("cut", f"{hook}@0+1", f"{video}@1+1", f"{hook}@1+0.5", video, "--say", 2, "One|two")
+        for second, color in ((0.5, "r"), (1.5, "b"), (2.2, "r"), (3, "b")):
+            self.assertEqual(color, self.color(output, second, 40, 20))
+        self.assertEqual("5.5", f"{self.length(output):.1f}")
 
     def test_transparent_cutout_appears_on_time_at_the_bottom(self):
         cutout = self.make("cutout.webm", f"color={WHITE}:s=80x80:r=30:d=1,format=yuva420p,pad=320:180:120:50:black@0", "-c:v", "libvpx-vp9")

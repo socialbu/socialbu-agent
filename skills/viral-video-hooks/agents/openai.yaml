@@ -1,8 +1,8 @@
 interface:
   display_name: "Viral Video Hooks by SocialBu"
-  short_description: "Add a scroll-stopping opening"
+  short_description: "Open on a viral clip, cut to you"
   brand_color: "#0557F0"
-  default_prompt: "Use $viral-video-hooks to find a hook for my video and edit it onto the start."
+  default_prompt: "Use $viral-video-hooks to open my clip with a viral hook and cut the two into one video."
 
 policy:
   allow_implicit_invocation: true

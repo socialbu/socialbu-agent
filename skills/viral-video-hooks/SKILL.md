@@ -1,6 +1,6 @@
 ---
 name: viral-video-hooks
-description: Add a scroll-stopping opening to a TikTok, Reel, or YouTube Short. Searches a free library of real viral hook clips (reactions, reveals, stunts, fails), checks the footage, and edits the chosen hook onto the user's video as a finished vertical MP4 with on-screen text and matched sound. Use when someone wants a video hook, a better first three seconds, a transitional hook, an attention-grabbing intro, or says their short videos get skipped. No account or API key.
+description: Make the short video where a viral clip opens and the cut lands on you, the format used by accounts such as LC Sign and Judy's Family Cafe. Takes the user's own clip, finds a hook for it in a free library of real viral clips (fails, stunts, reactions, animals), and edits both into a finished vertical MP4 for TikTok, Reels, or Shorts. Can also pick the hook first and tell the user the exact shot to film so they appear inside it. Use when someone wants a video hook, a transitional hook, a viral clip intro, a better first three seconds, or a business video that does not look like an ad. No account or API key.
 metadata:
   openclaw:
     homepage: https://video-hooks.socialbu.com
@@ -11,92 +11,153 @@ metadata:
 
 # Viral Video Hooks
 
-Turn the user's clip into finished vertical videos that open with a hook. Deliver two MP4s with different openings, so the user can post both and keep the one that holds viewers. Do not deliver a list of ideas.
+A clip that already stops people plays first. Then the cut lands on the user, and their shot answers the clip. The first second does not look like an ad, so people stay, and the business shows up inside a moment they were already watching.
+
+The video is always built from the user's own clip plus a hook from the library. There are two ways to get there:
+
+- **They already have a clip.** Find the hook that leads into it. See "Their clip first".
+- **They will film.** Pick the hook, tell them the exact shot to film, and cut it when they send it. See "Hook first". This gives the best result, because the shot is made to fit.
+
+Deliver a finished MP4. Do not deliver a list of ideas.
 
 `scripts/clips.py` does the searching and editing. It needs Python 3.9+ and ffmpeg. Run it from the user's project folder with the script's full path. The commands below shorten that path. Downloads can take over a minute on a slow connection. If one is interrupted, run the same command again and it continues.
 
-## Watch the user's video first
+## The three cuts
 
-```bash
-python scripts/clips.py frames my-video.mp4 --length 1
-python scripts/clips.py frames my-video.mp4
-```
-
-Each command prints a sheet of 16 frames marked with their second. The first shows the opening second closely. A black frame, a stray shot, a logo, or a slow start there is often why people leave, and `--video-start` skips it. In the second sheet, find the strongest moment and note when it happens.
-
-If the user has no video yet, choose the hook with them and tell them the exact first shot to film.
-
-## Version A: their own best moment
-
-If the video has a strong moment later on, put it first, cut away just before it resolves, and let the video play up to it:
-
-```bash
-python scripts/clips.py hook my-video.mp4 my-video.mp4 -o hook-a.mp4 --start 2.4 --length 1.2 --text "Watch the rice"
-```
-
-This needs nobody else's footage. When the video has no such moment, make both versions from the library.
-
-## Version B: a hook from the library
-
-A library hook works when its last moment makes the viewer need the next shot. Decide how it leads into the user's first shot before you search:
-
-| Link | How it works | Example |
+| Cut | What the viewer sees | What the user's clip needs |
 |---|---|---|
-| Fail, then done right | Someone gets it wrong, and the user gets it right | A pan flip hits the cook's face, cut to a clean toss |
-| Action match | The hook's movement continues in the user's shot | Something is thrown up, cut, it lands as the product |
-| Reaction, then cause | A face reacts, and the user's video is what they saw | Jaw drops, cut to the price or the result |
-| Contrast | The hook is loud or absurd, and the cut is calm | An explosion, cut to "anyway, here is how I file my taxes" |
+| React, then pitch | The clip plays to its end, untouched. Cut to the user's face, close, for a beat. "Anyway," and they show the product. | To open on their face. The clip does not have to relate to the product. |
+| Step out of the clip | The clip ends on an object or a movement. The user's shot starts on the same object or movement, and they are standing there with the product. | A first frame that matches the clip's last frame: same kind of object, same side of the frame, similar distance and light. |
+| Inside the clip | The clip is split into two to four pieces. The user's shots sit between them, as if they were a person in the scene: the driver the animal walks up to, the one the ball is thrown at. | Two or three short shots of the user as that person, filmed as if the clip's camera had turned to them, each with one line. |
 
-The library describes what is **seen**, so search for a person, action, object, or mood. "SaaS onboarding" finds nothing useful. "Frustrated man at laptop" does. Search several ideas at once and open the thumbnail sheet that the command prints:
+In the second and third cuts, keep each piece of the clip under about two seconds, or a little longer when it has a line of text or speech that needs the time. In the first, the whole clip can play.
+
+End every video with the same sign-off, filmed at the business: who they are, the one thing they sell, and what to do. The same line, the same prop in hand, and the same look in every video is what makes people recognize the account by the third one.
+
+## Their clip first
+
+Look at the clip before choosing anything:
 
 ```bash
-python scripts/clips.py search hooks "pan flip fail" "food falls on floor" "man shocked by food"
+python scripts/clips.py frames my-clip.mp4 --length 1
+python scripts/clips.py frames my-clip.mp4
 ```
 
-Download the best two or three, one command each, and open their frame sheets:
+Each command prints a sheet of 16 frames marked with their second, and a `sound:` line with the seconds that are not silent. Note what the first frame shows, where the person stands, and when they start to speak. Start their part on the first word or movement, never on dead air. When `sound:` covers the whole clip, there is background noise and the line cannot show where speech is, so ask the user what is said and when.
+
+Choose the cut from what the clip gives you:
+
+- It opens close on a face: react, then pitch. Almost any strong hook works.
+- Its first shot shows a clear object or movement, such as a car, a door, a pan, a throw: step out of the clip. Search for a hook that ends on that.
+- It has separate beats, such as a look, a line, an offer: inside the clip.
+
+If the clip fits none of them, for example product footage with no person, make the closest version anyway. Then tell the user the one two-second shot that would make it land, written as in "Hook first".
+
+Two things often go missing in a clip that was not filmed for this:
+
+- **No sign-off.** Put the business name and place on the last part with `--say`, and ask for a sign-off shot for next time.
+- **A wide clip.** The hook fills the screen and a wide clip does not, so the cut shows. `--fit crop` fills the screen but keeps only about a third of the picture's width, so use it when the subject fits in that third. Otherwise use `--fit square`, and tell the user that filming upright fixes it.
+
+Make two versions with different hooks, so the user can post both and keep the one that holds viewers.
+
+## Hook first
+
+You need to know what the business sells, its name and town, who will be on camera, what they can hold, and whether someone can help them film. Ask only for what is missing.
+
+Search for a clip with room for a second person: something comes toward the camera, someone looks or throws off screen, a door or a vehicle opens, an animal walks up. Download the best two or three and look at their frames (see "Find the hook").
+
+Then write the shot list. Each shot says where the camera is, what the first frame must show, what happens, and the line:
+
+```text
+Hook: https://video-hooks.socialbu.com/hooks/174-man-falls-while-throwing-a-ball
+Used from 3.8s to 4.8s. It ends as he throws the ball straight up, before he falls.
+
+Shot 1, plays straight after the hook, 2 seconds
+- Camera: phone upright, chest height, 2 m from you, outdoors in daylight like the clip
+- First frame: you in the middle of the frame, looking up, hands out
+- Action: a friend drops a bread roll from above the frame. Catch it, then look at the camera
+- Line: "Still warm."
+
+Shot 2, the sign-off, 3 seconds
+- Camera: same height, in front of your counter, the roll still in your hand
+- Line: "I'm Sam. Fresh bread in Leeds. Come by."
+```
+
+Lead with the hook you would choose and its shot list, and name one other hook in a line in case they prefer it. Give the clip's page link so they can watch it before filming, and say the rights line from "Rights" now, before they film.
+
+Write shots a person with a phone can get right the first time:
+
+- The phone stays within arm's reach of whoever speaks. A line filmed through glass or from across a room will not be heard.
+- Say what to lean the phone on, or that the helper holds it.
+- Match the clip's light: outdoors for an outdoor clip, and shade for a dim one.
+- `--say` captions sit about three quarters of the way down the screen. Keep the face and the product above that.
+- Lines stay under about six words. The sign-off can be longer.
+- Write new lines for this business. Do not reuse another account's catchphrase.
+
+Tell them to film upright, hold still for half a second before and after each shot, do each shot twice, and add no music.
+
+When the clips arrive, look at each with `frames` and cut.
+
+## Find the hook
+
+The library describes what is **seen**, so search for a person, action, object, or mood. "SaaS onboarding" finds nothing useful. "Frustrated man at laptop" does. Search two or three ideas at once and open the thumbnail sheet that the command prints. Its numbers match the list:
 
 ```bash
-python scripts/clips.py get hooks 564
+python scripts/clips.py search hooks "bear walks up to car" "man throws ball" "woman shocked at phone"
 ```
 
-## Reject what will look stolen or broken
+Download the best two or three, one command each, and open their frame sheets. The first and last tile are the clip's first and last frame:
 
-The clips come from real posts. Look at the frames and drop a clip when:
+```bash
+python scripts/clips.py get hooks 174
+```
+
+To find the exact frame to cut on, look closer with `frames clips/hook-174.mp4 --start 3.8 --length 1.5`.
+
+The clips come from real posts. Drop a clip when:
 
 - text is baked in that tells a different story than the user's video
 - like, comment, and share buttons were recorded into the picture
-- its strong moment needs more than about four seconds of build-up. A late moment is fine if you can start just before it with `--start`
-- the clip shows a tragedy, an injury, a child, or someone being humiliated, and the video sells something
+- it shows a tragedy, someone getting hurt, a child, or cruelty. A harmless fail is fine, and you can end it before it lands
+- another business is already cut into it, or its product, logo, or catchphrase is on screen
+- it ends on something the business would not want next to its product, and the part before that is too short to use
 
 A creator's handle on the picture is not a reason to crop it out. Keep it visible, or choose another clip. Black bars are removed for you.
 
 ## Cut it
 
-End the hook at its peak and before the calm that follows. For a reaction or a build-up, that is just before the payoff. For a fail, it is the instant it goes wrong. That is usually 1.5 to 4 seconds. To pick the frame, look closer with `frames CLIP --start 4 --length 2`.
+List the parts in playing order, the hook first. `@START+LENGTH` after a file picks the seconds to use:
 
 ```bash
-python scripts/clips.py hook clips/hook-564.mp4 my-video.mp4 -o hook-b.mp4 --start 0.5 --length 2.5 --text "I showed her the invoice"
+# React, then pitch
+python scripts/clips.py cut clips/hook-564.mp4 my-clip.mp4@0.6 -o video.mp4
+
+# Step out of the clip
+python scripts/clips.py cut clips/hook-174.mp4@3.8+1 shot1.mp4@0.5+2 signoff.mp4 -o video.mp4
+
+# Inside the clip
+python scripts/clips.py cut clips/hook-174.mp4@3+1 shot1.mp4@0.4+1.5 clips/hook-174.mp4@4+0.8 shot2.mp4@0.5+1.6 signoff.mp4 -o video.mp4 --say 2 "You hungry?" --say 4 "Still warm."
 ```
 
-- `--text` ties a clip of a stranger to the user's topic, so most hooks need it. Write what the viewer should believe is happening, in under eight words. Do not describe what is visible, and do not promise something the video does not deliver. No emoji.
-- `--text-at` is `top`, `middle`, or `bottom`. Choose the one that is clear of the face on the frame sheet. `\n` inside the text sets a line break, so no word is left alone on a line.
-- `--video-start` sets where the user's video begins.
-- `--mute-hook` drops the hook's sound. Use it when the clip may contain music, because the apps can mute or block a video over it.
-- A wide video keeps its full picture over a blurred copy, which makes it small on a phone. `--fit square` or `--fit crop` makes it larger, and `--focus` from 0 (left) to 1 (right) chooses the part to keep. Use the full picture for screen recordings and anything with text near the edges.
+- End a piece of the hook at its peak: the instant before the fall lands, the catch, the answer. Start the user's piece on movement or on the first word.
+- Leave the hook untouched. It works because it looks like the clip people already know. `--text "..."` puts text over the hook, and is only for a clip that makes no sense without it. `--text-at` is `top`, `middle`, or `bottom`.
+- `--say 5 "I'm Sam.|Fresh bread in Leeds.|Come by."` captions what is said in part 5. Each phrase between `|` shows in turn, spread over the seconds of that part that have sound. Most people watch without sound, so caption every spoken line. You cannot hear the timing, so ask the user to check it, or leave `--say` out and let them turn on the app's own captions. `--say` also puts a line that nobody speaks on a part, such as the business name.
+- `--mute-hook` drops the hook's sound. The apps can mute or block a video over music, and you cannot hear whether a clip has any. Mute a clip that looks like a dance, a montage, or an edit set to a song, and ask the user to listen to the rest.
+- `--fit` and `--focus` set how all of the user's clips fill the screen. A wide clip keeps its full picture over a blurred copy, which makes it small on a phone. `--fit square` or `--fit crop` makes it larger, and `--focus` from 0 (left) to 1 (right) chooses the part to keep.
 
-The output is 1080x1920 at 30 fps with both parts at the same loudness.
+The output is 1080x1920 at 30 fps, with every file brought to the same loudness.
 
-## Check both videos
+## Check it
 
-The command prints a sheet of the whole video and a close-up of the cut. Open both. Confirm that the text does not cover a face, the cut lands on the right moment, and the subject is not cropped out. Fix it and render again before showing it.
+The command prints a sheet of the whole video and a `cuts` sheet with the last frame before and the first frame after each cut, in pairs. Open both. For each pair, the subject should be on the same side, the movement should continue in the same direction, and the brightness should be close. Confirm that no caption covers a face and nobody is cropped out. Move the cut by a few frames and render again until each pair reads as one moment.
 
-You cannot hear the result. Ask the user to play it once with sound, and to replace any music they do not have the right to use with a track from the app.
+You cannot hear the result. Ask the user to play it once with sound.
 
-Give the user both videos, one sentence on what each opening does, a caption to post with them, and the page link of the library clip.
+Give the user the video, one sentence on what the cut does, a caption to post with it, and the page link of the library clip.
 
 ## Rights
 
-The library is free to download, but the footage belongs to the people who made it, and the library does not license it. Say so once when you deliver version B. For a paid ad or a client's brand account, recommend getting the creator's permission or filming the same idea.
+The library is free to download, but the footage belongs to the people who made it, and the library does not license it. Say so once, when you first give the user a video or a shot list. For a paid ad or a client's brand account, recommend getting the creator's permission when `get` prints a `source:` line, and filming the same idea themselves when it does not.
 
 ## Post it
 

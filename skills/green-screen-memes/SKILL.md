@@ -13,6 +13,8 @@ metadata:
 
 Make the meme and deliver the MP4. Do not stop at a list of meme ideas.
 
+The meme is built on something of the user's: their video, screenshot, photo, logo, or ad. If they bring only a joke, ask for the one picture or clip it needs and say exactly what to capture, such as "a screenshot of that error" or "five seconds of your screen while the build runs".
+
 `scripts/clips.py` does the searching and editing. It needs Python 3.9+ and ffmpeg. Run it from the user's project folder with the script's full path. The commands below shorten that path. Downloads can take over a minute on a slow connection. If one is interrupted, run the same command again and it continues.
 
 ## Write the joke first
