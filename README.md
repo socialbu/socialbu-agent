@@ -32,12 +32,20 @@ Choose the skill for the task:
 
 - [Social Media Scheduler by SocialBu](skills/socialbu): schedule, publish, reply to, and delete posts, manage connected accounts and queues, and review results through SocialBu.
 - [Social Media Content Calendar by SocialBu](skills/social-media-calendar): turn a brief into a calendar with platform-specific drafts. Planning works without an account; saving or scheduling posts uses SocialBu.
+- [Viral Video Hooks by SocialBu](skills/viral-video-hooks): find the viral clip that leads into your own clip, from a free library, and get the exact cut for one TikTok, Reel, or Short, or the exact shot to film so you appear inside the hook. No account needed.
+- [Green Screen Memes by SocialBu](skills/green-screen-memes): put a meme on your video, or your screenshot on a billboard or phone inside a movie scene. No account needed.
+
+The two video skills give your agent a clip library and the method, and it edits with whatever tools it has. Install one on its own with:
+
+```bash
+npx skills add socialbu/socialbu-agent --skill viral-video-hooks
+```
 
 Connect the MCP URL as well when using SocialBu tools if the client does not install bundled MCP servers from `mcp.json`. A SocialBu account is required for those tools. The Free plan includes basic MCP (connect accounts, create drafts or posts within Free limits). [Paid plans](https://socialbu.com/pricing) add monthly MCP credits.
 
 ### OpenClaw
 
-Install the Social Media Manager bundle, which includes both skills and the SocialBu OAuth MCP connection:
+Install the Social Media Manager bundle, which includes the scheduler and calendar skills and the SocialBu OAuth MCP connection:
 
 ```bash
 openclaw plugins install clawhub:@socialbu/socialbu-agent

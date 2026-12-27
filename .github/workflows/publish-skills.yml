@@ -1,0 +1,63 @@
+name: Publish skills to ClawHub
+
+# skills.sh and the plugin marketplaces read this repository directly.
+# ClawHub is a registry, so each changed skill is published to it from main.
+
+on:
+  pull_request:
+    paths:
+      - "skills/**"
+      - ".github/workflows/publish-skills.yml"
+  push:
+    branches: [main]
+    paths:
+      - "skills/**"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Preview what would be published without publishing
+        type: boolean
+        required: true
+        default: false
+      categories:
+        description: Comma-separated ClawHub category slugs for every skill. Republishes all skills.
+        type: string
+        required: false
+        default: ""
+      topics:
+        description: Comma-separated ClawHub topics for every skill. Republishes all skills.
+        type: string
+        required: false
+        default: ""
+
+permissions: {}
+
+concurrency:
+  group: publish-skills-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: github.event_name != 'pull_request'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/validate.yml
+
+  clawhub:
+    needs: validate
+    # A pull request is a dry run. Forks get no OIDC token, which the ClawHub workflow needs.
+    if: >-
+      always() &&
+      (needs.validate.result == 'success' || needs.validate.result == 'skipped') &&
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    permissions:
+      contents: read
+      id-token: write
+    uses: openclaw/clawhub/.github/workflows/skill-publish.yml@833bc0d9e57dbde6d176a307f9048161b622c75d # v0.28.3
+    with:
+      owner: socialbu
+      dry_run: ${{ github.event_name == 'pull_request' || inputs.dry_run == true }}
+      categories: ${{ inputs.categories }}
+      topics: ${{ inputs.topics }}
+    secrets:
+      clawhub_token: ${{ secrets.CLAWHUB_TOKEN }}

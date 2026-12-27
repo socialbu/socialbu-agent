@@ -1,6 +1,6 @@
 {
   "name": "socialbu",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "Schedule, publish, reply to and delete posts and comments on your connected social accounts through SocialBu.",
   "author": {
     "name": "SocialBu",
@@ -22,7 +22,9 @@
   },
   "skills": [
     "./skills/socialbu",
-    "./skills/social-media-calendar"
+    "./skills/social-media-calendar",
+    "./skills/viral-video-hooks",
+    "./skills/green-screen-memes"
   ],
   "keywords": [
     "socialbu",

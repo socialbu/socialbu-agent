@@ -2,9 +2,9 @@
 
 ## Automated release flow
 
-Pushing a `v*` tag runs `.github/workflows/release.yml`. The workflow validates the exact tagged commit, checks the live MCP endpoint, creates the GitHub Release with a plugin ZIP, publishes `server.json` to the Official MCP Registry with GitHub OIDC, verifies the published version, and leaves a submission summary in the workflow run.
+Pushing a `v*` tag runs `.github/workflows/release.yml`. The workflow validates the exact tagged commit, checks the live MCP endpoint, creates the GitHub Release with a plugin ZIP, publishes `server.json` to the Official MCP Registry with GitHub OIDC, verifies the published version, and leaves a submission summary in the workflow run. It then publishes the OpenClaw bundle to ClawHub as `@socialbu/socialbu-agent`, from the same file it attached to the GitHub Release.
 
-No repository secret is required for the MCP Registry. The workflow pins and verifies the `mcp-publisher` binary before using it. The release job uses the protected `mcp-registry-publish` environment, restricted to `main` and `v*` tags, and waits for publisher approval before obtaining its Registry credential.
+No repository secret is required for the MCP Registry. The ClawHub step uses the `CLAWHUB_TOKEN` secret described under Skill directories, and runs only after the release job, so the same approval covers it. The workflow pins and verifies the `mcp-publisher` binary before using it. The release job uses the protected `mcp-registry-publish` environment, restricted to `main` and `v*` tags, and waits for publisher approval before obtaining its Registry credential.
 
 Gemini CLI discovers tagged public repositories with the `gemini-cli-extension` topic automatically. The repository already has the topic and root `gemini-extension.json`, so no separate Gemini submission runs in CI.
 
@@ -23,7 +23,24 @@ git tag v1.1.0
 git push origin v1.1.0
 ```
 
-For an existing tag, use **Actions → Release agent package → Run workflow**. Leave Registry publishing off for a validation-only run.
+For an existing tag, use **Actions → Release agent package → Run workflow**. Leave Registry publishing off for a validation-only run. A manual run never publishes to ClawHub: it builds the bundle and runs the ClawHub step as a dry run.
+
+## Skill directories
+
+Skills need no version tag. They ship from `main`:
+
+- **skills.sh** and the plugin marketplaces read this repository. A skill merged to `main` is installable with `npx skills add socialbu/socialbu-agent` without another step.
+- **ClawHub** is a registry, so `.github/workflows/publish-skills.yml` publishes to it. Every push to `main` that changes `skills/` validates the package and then publishes each skill folder under the `socialbu` owner. ClawHub skips a skill whose content is unchanged, starts a new skill at `1.0.0`, and gives a changed skill the next patch version. A pull request that touches `skills/` runs the same job as a dry run and publishes nothing.
+
+Publishing skills and the plugin needs one repository secret, `CLAWHUB_TOKEN`: a ClawHub API token for an account that can publish for the `socialbu` owner. Sign in with `clawhub login`, then store the token without printing it:
+
+```bash
+clawhub token | gh secret set CLAWHUB_TOKEN --repo socialbu/socialbu-agent
+```
+
+Without the secret, the dry run on pull requests still works and the publish on `main` fails with a message that names the missing token.
+
+A skill first published without categories is listed under Other. Set categories and topics once, from the skill's settings page on ClawHub or with **Actions → Publish skills to ClawHub → Run workflow**. The workflow inputs apply to every skill and republish all of them, so leave them empty on ordinary runs.
 
 ## Registry identity
 
