@@ -10,7 +10,30 @@ metadata:
 
 This skill gives you the clip library and the method. How the meme gets edited is open: use whatever you and the user have. If you can edit video here, deliver the finished video. If you cannot, deliver the downloaded clip, the caption, and the exact layout and timing that the user can follow in their own editor. Do not stop at a list of meme ideas.
 
-The meme is built on something of the user's: their video, screenshot, photo, logo, or ad. If they bring only a joke, ask for the one picture or clip it needs and say exactly what to capture, such as "a screenshot of that error" or "five seconds of your screen while the build runs".
+The meme is built on something of the user's: their video, screenshot, photo, logo, or ad. If they bring only a joke or a topic, ask for the one picture or clip it needs and say exactly what to capture, such as "a screenshot of that error" or "five seconds of your screen while the build runs".
+
+## Ask before you make it
+
+Humor misses easily, so check the joke before you build it. Look first, ask once, and show the joke before you edit.
+
+**1. Look first.** Watch or read what they sent. Never ask what you can see, what they already said, or what "With SocialBu" lets you read.
+
+**2. Ask once.** Send one short message with only the questions whose answer would change this meme, three at most, and none when the request is already clear. Give each one what you will do if they do not answer, such as "if it does not matter, I will mute your voice", so the user can reply "yes to all". Pick from these:
+
+| Ask | When |
+|---|---|
+| Who should laugh at this: customers, people in your trade, or your own team? | Two audiences would need two different jokes, and nothing they sent points to one. |
+| What do you say in the clip, and does it matter for the joke? | They speak and you cannot hear or transcribe it. |
+| Is anything off limits, such as clients, competitors, or a person on the team? | It goes on a business account and your joke, or theirs, is about people. |
+| Which moment should the reaction land on? | The footage has several that would work. |
+| Do you have a larger or cleaner version of this picture? | It is too small to read or stay sharp. Say what kind of file works, such as the one used for print. |
+| Is this for a paid ad or a client? | It sounds like one. If yes, see "Rights and taste" and say it now, before they choose a clip. |
+
+**3. Show the joke.** Before you edit, send your best caption with the clip's page link so they can watch it, and one other caption with a different angle, with its own clip if it needs one. For example: "'Telling a client my team is on it', then this man laughing until he cries." If they do not smile at it written down, the video will not fix it. When they gave you the caption, show only the clip. When they named the clip too, there is nothing to show, so make it. For a picture inside a scene, show the scene. Put your questions and the joke in the same message, then wait for their yes.
+
+**Do not wait** when the user says to just make it, or when nobody is there to answer. Use your suggested answers, make it, and list what you assumed in one or two lines so they can correct it. The limits in "Rights and taste" still hold when they say to just make it.
+
+**After the first version,** ask one thing: what would they change, the caption, the clip, the timing, or the sound? Change only that.
 
 ## The library
 
@@ -55,7 +78,7 @@ A screenshot shown as it is comes out too small to read on a phone. Before build
 - If the joke has steps, such as three errors in a row, reveal them one at a time and land the last one when the clip's emotion changes.
 - For a `partial_screen` clip, look at the shape of the green area in its frames. Make the picture that shape and keep its text large.
 
-Do not change the words in the user's screenshot. Cropping, enlarging, and wrapping a long line are fine.
+Do not change the words in the user's screenshot. Cropping, enlarging, and wrapping a long line are fine. Always cover names, faces, email addresses, phone numbers, and account details of people who did not agree to be in it, even when the user does not ask, and tell them that you did.
 
 ## Build it
 
@@ -63,7 +86,7 @@ Edit it with your own tools, or hand the layout and timing to the user. Whoever 
 
 - **Cutout on the user's video.** The cutout appears at the moment it reacts to, not from the start. Stand it at the bottom, with the visible subject about three quarters of the screen's width or smaller, on the side away from the thing it reacts to. Its face is the punchline, so keep the face above the bottom fifth, which the apps cover. A person on camera moves, so check where their face is for the whole time the cutout is on screen before you choose the side and the size. If the footage ends before the reaction does, hold its last frame.
 - **Cutout over a still.** The picture stays on screen for as long as the clip runs.
-- **Picture inside the scene.** The user's picture replaces the green area and takes its exact shape. When the camera moves, the picture's corners follow the green area's corners in every frame. Where the green runs off the edge of the frame, follow the edges you can see. Anything that passes in front of the green, such as a hand or a head, stays in front of the picture. A picture of another shape, such as a square logo, sits on a plain panel that fills the area. Ask for a larger file when the picture is too small to stay sharp.
+- **Picture inside the scene.** The user's picture replaces the green area and takes its exact shape. When the camera moves, the picture's corners follow the green area's corners in every frame. Where the green runs off the edge of the frame, follow the edges you can see. Anything that passes in front of the green, such as a hand or a head, stays in front of the picture. A picture of another shape, such as a square logo, sits on a plain panel that fills the area.
 - **Length.** Use only the part of the meme clip that carries the reaction. Shorter is funnier, and two to six seconds of it is usually enough.
 - **Shape.** One upright video, 1080x1920, unless the user wants another shape. The film scenes are wide. Keep the whole billboard, phone, or TV in view: set the scene in the upright frame over a blurred or dark background, or deliver it wide.
 
@@ -86,7 +109,7 @@ How it should look:
 - **Place:** off faces and off the thing the cutout reacts to. The apps cover the bottom fifth and the right edge with their own buttons and caption, so keep text out of both.
 - **Time:** long enough to read before the meme's emotion peaks. If it peaks too early for that, start the meme later.
 
-When the user talks in the footage and you cannot hear it, ask what they say. Never guess. If they do not answer, build the joke on what is seen, and tell them that the words may clash with the caption.
+When the user talks in the footage and you do not know what they say, never guess. Build the joke on what is seen, and tell them that the words may clash with the caption.
 
 ## Sound
 
@@ -123,9 +146,9 @@ Give the user the video or the layout, the caption to post with it, and the clip
 
 ## Rights and taste
 
-The clips are free to download, but most come from films, shows, and other people's videos, and the library does not license them. Say so once when you deliver, and name the clip's `sourceCredit`. For a paid ad, or anything that makes a real person look like they endorse a product, use an animal or cartoon cutout, a scene with no real person in it, or footage the user owns.
+The clips are free to download, but most come from films, shows, and other people's videos, and the library does not license them. Say so once when you deliver, or before you build when it is for a paid ad, and name the clip's `sourceCredit`. For a paid ad, or anything that makes a real person look like they endorse a product, use an animal or cartoon cutout, a scene with no real person in it, or footage the user owns. A film scene still belongs to its studio, so for an ad the user's own footage or photo is the safest.
 
-Do not make a private person the target of the joke.
+Do not make a private person the target of the joke. Turn it around: the joke is the user's reaction to the message, not the person who sent it. People can recognize their own words even without a name, so say that before the user posts it.
 
 ## With SocialBu
 
