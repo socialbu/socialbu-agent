@@ -1,6 +1,6 @@
 interface:
   display_name: "Social Media Content Calendar by SocialBu"
-  short_description: "Build content calendars and ready-to-edit social posts"
+  short_description: "Build a social media content calendar with ready-to-edit posts. Start from a brief, website, or campaign. No account needed, or schedule approved posts through SocialBu."
   default_prompt: "Use $social-media-calendar to turn my brief into a week of dated social posts with platform-specific drafts and media requirements."
 
 policy:
