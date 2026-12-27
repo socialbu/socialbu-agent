@@ -23,9 +23,7 @@ def build_bundle(output_dir: Path) -> Path:
         for name in (".codex-plugin", "skills", "assets", "docs", "README.md", "LICENSE", "SECURITY.md", "openclaw.plugin.json"):
             source = ROOT / name
             if source.is_dir():
-                # The bundle has no runtime code. Skills with scripts are published to ClawHub on their own.
-                scripted = {path.parent.name for path in source.glob("*/scripts")} if name == "skills" else set()
-                shutil.copytree(source, package / name, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", *scripted))
+                shutil.copytree(source, package / name, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
             else:
                 shutil.copy2(source, package / name)
 

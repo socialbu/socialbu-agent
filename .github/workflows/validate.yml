@@ -53,12 +53,6 @@ jobs:
               exit 1
             fi
           fi
-      - name: Render videos with the clip script when present in the tag
-        run: |
-          if [[ -f scripts/test_clips.py ]]; then
-            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
-            python scripts/test_clips.py
-          fi
       - name: Check release guards when present in the tag
         run: |
           if [[ -f scripts/test_release.py ]]; then python scripts/test_release.py; fi

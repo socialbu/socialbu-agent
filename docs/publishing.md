@@ -62,4 +62,4 @@ These channels require a form, external pull request, account verification, atte
 
 Keep reviewer credentials in the submission portals, never in the repository or release ZIP.
 
-The Claude folder contains skill instructions, the inline remote MCP configuration, a license, and listing assets. For a Claude Directory release, bump the version in `plugins/claude/.claude-plugin/plugin.json`. Run `python scripts/sync_claude_package.py` after shared skill or manifest changes. CI rejects stale content and unexpected files. The folder ships only the skills listed in `.claude-plugin/plugin.json`; skills with scripts stay out of it and out of the OpenClaw bundle, and are installed from skills.sh or ClawHub. Submit `plugins/claude` on `main`.
+The Claude folder contains skill instructions, the inline remote MCP configuration, a license, and listing assets. For a Claude Directory release, bump the version in `plugins/claude/.claude-plugin/plugin.json`. Run `python scripts/sync_claude_package.py` after shared skill or manifest changes. CI rejects stale content and unexpected files. Submit `plugins/claude` on `main`.

@@ -99,9 +99,6 @@ def validate_files(release_tag: str = "") -> None:
     assert (ROOT / cursor["logo"]).is_file(), "Missing Cursor logo"
     skills = sorted(f"./skills/{path.parent.name}" for path in ROOT.glob("skills/*/SKILL.md"))
     assert sorted(cursor["skills"]) == skills, "Cursor skills do not match skills/"
-    # Skills install one at a time, so each video skill carries its own copy of the script.
-    copies = {path.read_bytes() for path in ROOT.glob("skills/*/scripts/clips.py")}
-    assert len(copies) == 1, "Copies of clips.py differ between skills"
     assert cursor["mcpServers"] == "./mcp.json"
     assert (ROOT / cursor["mcpServers"]).is_file(), "Missing Cursor MCP config"
     interface = plugin["extensions"]["com.openai"]["interface"]

@@ -32,10 +32,10 @@ Choose the skill for the task:
 
 - [Social Media Scheduler by SocialBu](skills/socialbu): schedule, publish, reply to, and delete posts, manage connected accounts and queues, and review results through SocialBu.
 - [Social Media Content Calendar by SocialBu](skills/social-media-calendar): turn a brief into a calendar with platform-specific drafts. Planning works without an account; saving or scheduling posts uses SocialBu.
-- [Viral Video Hooks by SocialBu](skills/viral-video-hooks): open your clip with a viral hook from a free library and get one finished TikTok, Reel, or Short, or get the exact shot to film so you appear inside the hook. No account needed.
+- [Viral Video Hooks by SocialBu](skills/viral-video-hooks): find the viral clip that leads into your own clip, from a free library, and get the exact cut for one TikTok, Reel, or Short, or the exact shot to film so you appear inside the hook. No account needed.
 - [Green Screen Memes by SocialBu](skills/green-screen-memes): put a meme on your video, or your screenshot on a billboard or phone inside a movie scene. No account needed.
 
-The two video skills need Python 3.9+ and [ffmpeg](https://ffmpeg.org/download.html) on your computer. Install one on its own with:
+The two video skills give your agent a clip library and the method, and it edits with whatever tools it has. Install one on its own with:
 
 ```bash
 npx skills add socialbu/socialbu-agent --skill viral-video-hooks

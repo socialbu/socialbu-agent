@@ -19,8 +19,7 @@ def sync_package(root: Path = ROOT, check: bool = False) -> None:
     manifest["mcpServers"] = json.loads((root / ".mcp.json").read_text(encoding="utf-8"))["mcpServers"]
 
     paths = [Path("LICENSE"), Path("assets/logo.png")]
-    # The directory package is source-only, so it carries the skills its manifest lists and none that need scripts.
-    paths.extend(path.relative_to(root) for skill in manifest["skills"] for path in sorted((root / skill).rglob("*.md")))
+    paths.extend(path.relative_to(root) for path in sorted((root / "skills").rglob("*.md")))
     expected = {path: (root / path).read_bytes() for path in paths}
     expected[manifest_path] = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     # The listing README is written for Claude.
