@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import re
 import shutil
 import subprocess
@@ -110,11 +111,18 @@ def call(library: str, tool: str, arguments: dict) -> dict:
     return json.loads(text)
 
 
-def download(url: str, target: Path) -> Path:
-    if not target.exists():
-        partial = target.with_name(target.name + ".part")
-        open_url(urllib.request.Request(url, headers=AGENT), partial)
+def download(url: str, target: Path, resume: bool = True) -> Path:
+    """Fetch a file once. Without resume, two runs fetching the same file at once do not share a partial file."""
+    if target.exists():
+        return target
+    partial = target.with_name(f"{target.name}.part" if resume else f"{target.name}.{os.getpid()}.part")
+    open_url(urllib.request.Request(url, headers=AGENT), partial)
+    try:
         partial.replace(target)
+    except OSError:
+        if not target.exists():
+            raise
+        partial.unlink(missing_ok=True)
     return target
 
 
@@ -404,7 +412,7 @@ def search(args: argparse.Namespace) -> None:
     args.dir.mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(6) as pool:
         thumbnails = list(pool.map(
-            lambda row: download(row["thumbnailUrl"], args.dir / f"thumb-{args.library}-{row[library['key']]}.jpg"), rows))
+            lambda row: download(row["thumbnailUrl"], args.dir / f"thumb-{args.library}-{row[library['key']]}.jpg", resume=False), rows))
     for index, row in enumerate(rows, 1):
         kind = f" | {row['type']}" if "type" in row else ""
         print(f"{index}. {row[library['key']]} | {row['title']} | {row['durationSeconds']:.1f}s{kind}\n   {row['description']}\n   {row['url']}")
