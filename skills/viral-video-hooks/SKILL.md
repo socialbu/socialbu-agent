@@ -1,6 +1,6 @@
 ---
 name: viral-video-hooks
-description: Make the short video where a viral clip opens and the cut lands on you, the format used by accounts such as LC Sign and Judy's Family Cafe. Gives you a free library of real viral clips (fails, stunts, reactions, animals) and the method for the cut. Takes the user's own clip, finds the hook that leads into it, and says exactly where to cut, for TikTok, Reels, or Shorts. Can also pick the hook first and tell the user the exact shot to film so they appear inside it. Use when someone wants a video hook, a transitional hook, a viral clip intro, a better first three seconds, or a business video that does not look like an ad. No account or API key.
+description: Make the short video where a viral clip opens and the cut lands on you, the format used by accounts such as LC Sign and Judy's Family Cafe. Gives you a free library of real viral clips (fails, stunts, reactions, animals) and the method for the cut. Takes the user's own clip, finds the hook that leads into it, and decides where to cut, what text to put on screen, and what sound to use, for TikTok, Reels, or Shorts. Can also pick the hook first and tell the user the exact shot to film so they appear inside it. Use when someone wants a video hook, a transitional hook, a viral clip intro, a better first three seconds, or a business video that does not look like an ad. No account or API key.
 metadata:
   openclaw:
     homepage: https://video-hooks.socialbu.com
@@ -90,7 +90,7 @@ Write shots a person with a phone can get right the first time:
 - The phone stays within arm's reach of whoever speaks. A line filmed through glass or from across a room will not be heard.
 - Say what to lean the phone on, or that the helper holds it.
 - Match the clip's light: outdoors for an outdoor clip, and shade for a dim one.
-- Captions go about three quarters of the way down the screen. Keep the face and the product above that.
+- Captions go in the lower third. Keep the face and the product above that.
 - Lines stay under about six words. The sign-off can be longer.
 - Write new lines for this business. Do not reuse another account's catchphrase.
 
@@ -116,25 +116,67 @@ A creator's handle on the picture is not a reason to crop it out. Keep it visibl
 
 ## Cut it
 
-Write the cut list first: the parts in playing order, the hook first, each with its file, the second it starts, and how long it runs.
+Write the cut list first: the parts in playing order, the hook first, each with its file, the second it starts, how long it runs, the text on screen, and what is heard.
 
 ```text
-React, then pitch:    hook 564, whole clip  >  my-clip from 0.6s
-Step out of the clip: hook 174 from 3.8s for 1s  >  shot1 from 0.5s for 2s  >  signoff
-Inside the clip:      hook 174 from 3s for 1s  >  shot1 from 0.4s for 1.5s, "You hungry?"  >  hook 174 from 4s for 0.8s  >  shot2 from 0.5s for 1.6s, "Still warm."  >  signoff
+Part                      Text                             Sound
+hook 174, 3s for 1s       none                             the clip's own
+shot1, 0.4s for 1.5s      caption "You hungry?"            her voice
+hook 174, 4s for 0.8s     none                             the clip's own
+shot2, 0.5s for 1.6s      caption "Still warm."            her voice
+signoff, whole            caption, then name and town      her voice
 ```
+
+Fill in the last two columns for every part, even when the answer is "none" or "caption, words needed from the user". See "Text on screen" and "Sound".
 
 Then edit it with your own tools, or hand the list to the user. Whoever edits, these hold:
 
 - End a piece of the hook at its peak, a frame or two before it resolves: before the fall lands, before the thing hits, before the answer comes. The viewer finishes it in their head on the user's shot. Start the user's piece on movement or on the first word.
-- Leave the hook untouched. It works because it looks like the clip people already know. Put text over it only when the clip makes no sense without it.
-- Most people watch without sound, so caption every spoken line, each phrase on screen while it is said. If you cannot hear the timing, ask the user to check it, or let them turn on the app's own captions.
-- The apps can mute or block a video over music. If you cannot hear whether a clip has any, mute a clip that looks like a dance, a montage, or an edit set to a song, and ask the user to listen to the rest.
-- Make it one upright video, 1080x1920 at 30 frames a second, with every part at the same loudness. A jump in size or volume at the cut gives the edit away.
+- Leave the hook's picture as it is. It works because it looks like the clip people already know.
+- Make it one upright video, 1080x1920 at 30 frames a second. A jump in size at the cut gives the edit away.
+
+## Text on screen
+
+Decide this for each part. Watch the cut once with the sound off: text goes where a stranger would lose the thread, and nowhere else. What the user asks for comes first.
+
+| Text | Use it when | Leave it out when |
+|---|---|---|
+| Caption of a spoken line | Someone says something the video needs. This is the default for every line the user speaks. | The words do not matter, such as a scream or background talk, or the clip already has its own captions. |
+| Setup line over the hook | The clip needs a reason to be here: "When the supplier says it is on the way". It also turns an unrelated clip into the user's story. | The action explains itself, such as a fall, a throw, or an animal walking up. This is most hooks. Text there tells people an ad is coming. |
+| Name, price, or offer | On the sign-off, or on the product shot when nobody says it aloud. | During the hook, or in the first second after the cut. |
+
+How it should look:
+
+- **Captions:** two to five words at a time, changing with the voice, about 65% to 78% of the way down the screen. Never the whole sentence at once.
+- **Setup line:** one line in the upper third, on screen from the first frame until the cut. Under eight words, in the way the user's customers talk, and long enough on screen to read twice.
+- **Name, price, or offer:** in the upper third or the middle, wherever the product is not, for at least two seconds.
+- **Both:** large, bold, white with a dark edge or on a solid block. One style for the whole video. If the hook has text baked in, keep yours clear of it.
+- **Place:** off faces, hands, and the product. The apps cover the bottom fifth and the right edge with their own buttons and caption, so keep text out of both.
+
+If you cannot hear what is said, ask the user for the words and the seconds. Never guess a caption. When they do not answer, leave the captions out, say so, and tell them that the app can add them. The same goes for a business name you do not have: leave it out and say that the video needs it.
+
+## Sound
+
+Decide this for each part too. The default is simple: the hook keeps its own sound, the cut lands, and the user's voice is the next thing heard.
+
+| Sound | Use it when | Leave it out when |
+|---|---|---|
+| The hook's own sound | It has a crash, a shout, a laugh, a line. Keep it up to the cut. | It is a song, or another person's voice selling something. Then choose another hook if one is as good. If not, start the user's voice early, over the end of the hook, or give the action one real sound. |
+| The user's voice | They speak in the clip. It must be the clearest thing in the video. | The clip is only wind or room noise. Lower that instead. |
+| A voice-over | The user's clip shows the product and nobody speaks. Their own voice, recorded on the phone, is best. A generated voice works if you have a tool for it and they agree to it and to any cost. | Someone is already talking. |
+| A sound effect | The hook is cut right before a hit and the hit belongs on the user's shot, or a silent clip needs one real sound for its action. One is enough. | The moment already has its sound. No whoosh on the cut: it announces the edit. |
+| Music | Nobody speaks and a voice-over is not coming, or the video is a montage. | Someone speaks, or the hook's sound is the joke. This is most of these videos. |
+
+- **Across the cut:** let the hook's own sound finish under the user's first shot when it is a crash, a crowd, or a shout, up to about half a second and before they speak. It ties the two together. Cut it dead when the joke is the silence after it.
+- **Loudness:** match the loud moments of each part, with the voice on top. The clips arrive at very different volumes. Leave a quiet lead-in quiet: raising it only brings up the wind.
+- **Music is added in the app.** Write "track added in the app" in the cut list, and tell the user to pick it when they post and keep it low, because it plays under the hook too. A song inside the file can get the video muted or blocked, and business accounts can often use only the app's cleared library. If they want it in the file, use a track they have the rights to, low under any voice.
+- **If you cannot hear a clip,** check that it has sound and where it is loud, treat a dance, a montage, or an edit as a song, and ask the user to listen to the rest.
+
+Tell the user in one line what you chose for text and sound and why, so they can change it: "No text on the hook because the fall explains itself, your line captioned, no music because you are talking."
 
 ## Check it
 
-Look at the last frame before and the first frame after each cut, as a pair. The subject should be on the same side, the movement should continue in the same direction, and the brightness should be close. Confirm that no caption covers a face and nobody is cropped out. Move the cut by a few frames until each pair reads as one moment. If the brightness jumps, adjust the user's clip or choose another hook, and leave the hook as it is.
+Look at the last frame before and the first frame after each cut, as a pair. The subject should be on the same side, the movement should continue in the same direction, and the brightness should be close. Confirm that no text covers a face, the product, or the edges the apps cover, and that nobody is cropped out. Watch it once as if muted: it should still make sense. Move the cut by a few frames until each pair reads as one moment. If the brightness jumps, adjust the user's clip or choose another hook, and leave the hook as it is.
 
 If you cannot hear the result, ask the user to play it once with sound.
 

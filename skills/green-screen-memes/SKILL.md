@@ -1,6 +1,6 @@
 ---
 name: green-screen-memes
-description: Make a meme video from the user's own footage, screenshot, or joke. Gives you a free library of green screen memes and reaction clips and the method for using them. Put a reaction cutout on their video or screenshot, or put their picture onto a billboard, phone, or TV inside a movie scene, for TikTok, Reels, or Shorts. Use for meme videos, reaction memes, green screen edits, brand memes, or "put my logo on a billboard". No account or API key.
+description: Make a meme video from the user's own footage, screenshot, or joke. Gives you a free library of green screen memes and reaction clips and the method for using them, including what text and sound each video needs. Put a reaction cutout on their video or screenshot, or put their picture onto a billboard, phone, or TV inside a movie scene, for TikTok, Reels, or Shorts. Use for meme videos, reaction memes, green screen edits, brand memes, or "put my logo on a billboard". No account or API key.
 metadata:
   openclaw:
     homepage: https://greenscreen.socialbu.com
@@ -27,7 +27,7 @@ What a result tells you:
 - `hasTransparentWebm` means the WebM file already has a transparent background, so there is no green to remove. Otherwise remove the green from the MP4. If the WebM shows a solid background, your tool ignored its transparency. ffmpeg, for one, needs the `libvpx-vp9` decoder named before the input.
 - `sourceCredit` names where the clip comes from.
 - `url` is the clip's page. It lasts, so that is the link to give the user. `get_green_screen_clip` adds `mp4Url` and `webmUrl`, direct links that expire within minutes, so download the file as soon as you have them.
-- Nothing says whether a clip has sound, and some are silent. Check the file.
+- Nothing says whether a clip has sound. Most do, some are silent, and their volumes differ a lot. Check the file.
 
 ## Write the joke first
 
@@ -61,20 +61,58 @@ Do not change the words in the user's screenshot. Cropping, enlarging, and wrapp
 
 Edit it with your own tools, or hand the layout and timing to the user. Whoever edits, these hold:
 
-- **Cutout on the user's video.** The cutout appears at the moment it reacts to, not from the start. Stand it at the bottom, about three quarters of the screen's width or smaller, on the side away from the thing it reacts to. A person on camera moves, so check where their face is for the whole time the cutout is on screen before you choose the side and the size.
+- **Cutout on the user's video.** The cutout appears at the moment it reacts to, not from the start. Stand it at the bottom, with the visible subject about three quarters of the screen's width or smaller, on the side away from the thing it reacts to. Its face is the punchline, so keep the face above the bottom fifth, which the apps cover. A person on camera moves, so check where their face is for the whole time the cutout is on screen before you choose the side and the size. If the footage ends before the reaction does, hold its last frame.
 - **Cutout over a still.** The picture stays on screen for as long as the clip runs.
-- **Picture inside the scene.** The user's picture replaces the green area and takes its exact shape. When the camera moves, the picture's corners follow the green area's corners in every frame. Where the green runs off the edge of the frame, follow the edges you can see. Anything that passes in front of the green, such as a hand or a head, stays in front of the picture. A picture of another shape, such as a square logo, sits on a plain panel that fills the area. Ask for a larger file when the picture is too small to stay sharp. A caption is optional here.
+- **Picture inside the scene.** The user's picture replaces the green area and takes its exact shape. When the camera moves, the picture's corners follow the green area's corners in every frame. Where the green runs off the edge of the frame, follow the edges you can see. Anything that passes in front of the green, such as a hand or a head, stays in front of the picture. A picture of another shape, such as a square logo, sits on a plain panel that fills the area. Ask for a larger file when the picture is too small to stay sharp.
 - **Length.** Use only the part of the meme clip that carries the reaction. Shorter is funnier, and two to six seconds of it is usually enough.
-- **Sound.** When the meme has sound, it is often the joke. Lower the user's sound while it plays.
-- **Caption.** Up to four short lines at the top, large enough to read on a phone.
 - **Shape.** One upright video, 1080x1920, unless the user wants another shape. The film scenes are wide. Keep the whole billboard, phone, or TV in view: set the scene in the upright frame over a blurred or dark background, or deliver it wide.
+
+## Text on screen
+
+Decide what text the meme needs. What the user asks for comes first.
+
+| Text | Use it when | Leave it out when |
+|---|---|---|
+| The setup caption | The viewer needs the situation to get the reaction. This is most memes. | The user's own footage or screenshot already says it, or the picture inside the scene is the whole joke. |
+| Labels on people or things | The joke is who is who: "me" on the cutout, "the deadline" on the thing it stares at. Two or three at most. | One caption already does it. |
+| Captions of speech | The user's words are part of the joke, or the meme's spoken line is the punchline. | The setup caption carries the joke. Then lower or mute the speech, so the two do not compete. |
+| A call to action or logo | The user asks for it, at the very end. | Any other time. A meme that sells stops being a meme. |
+
+How it should look:
+
+- **Setup caption:** at the top, on screen from the first frame, up to four short lines. When the wording gives the ending away, hold back the last part until the meme appears.
+- **Captions of speech:** a few words at a time, just below the speaker's face.
+- **Style:** bold, white with a dark edge or on a solid block, large enough to read on a phone. One style for the whole video.
+- **Place:** off faces and off the thing the cutout reacts to. The apps cover the bottom fifth and the right edge with their own buttons and caption, so keep text out of both.
+- **Time:** long enough to read before the meme's emotion peaks. If it peaks too early for that, start the meme later.
+
+When the user talks in the footage and you cannot hear it, ask what they say. Never guess. If they do not answer, build the joke on what is seen, and tell them that the words may clash with the caption.
+
+## Sound
+
+| Sound | Use it when | Leave it out when |
+|---|---|---|
+| The meme's own sound | It has a line, a laugh, a scream. It is often the joke, so let it be the loudest thing when it starts. | It is a song, or the user talks over it and their words matter more. |
+| The user's sound | They speak, or the noise in the footage is what the meme reacts to. Lower it when the meme starts. | It is only wind or room noise. |
+| The film scene's sound | The user's picture is inside the scene. Street noise or a room makes it feel real. | It is a song, or a person talks about something else. |
+| A sound effect | The meme is silent and its action wants one sound, such as a record scratch or a thud. One is enough. Use one that you or the user have the rights to, or name it and let the user add it in the app. | The meme has its own sound. |
+| Music | A dance or a vibing clip that makes no sense without it. | Anything with a spoken line. |
+| Nothing | The joke works on its text and picture alone. A silent meme is fine. | The clip is known for its sound. |
+
+- **The pause matters.** A short quiet beat right before the reaction makes it land harder than any effect.
+- **Loudness:** level the loud moments of the clip to the user's voice, or a little above when the meme is the punchline.
+- **Music is added in the app.** Tell the user to pick the track when they post. A song inside the file can get the video muted or blocked, and business accounts can often use only the app's cleared library.
+- **If you cannot hear a clip,** check that it has sound and where it is loud, treat a dance as a song, and ask the user to listen once.
+
+Tell the user in one line what you chose for text and sound and why, so they can change it.
 
 ## Check it
 
 Look at frames from the whole video and at the moment the clip appears. Confirm that:
 
 - the cutout does not hide what it reacts to
-- the caption is readable and off the faces
+- the text is readable, off the faces, and clear of the edges the apps cover
+- the meme makes sense when it is muted, or you told the user that it needs sound
 - the screenshot can be read at phone size
 - no green is left around the cutout or inside the scene
 - the cutout does not end in a flat edge at the top of a head. If the clip was filmed that way, put a dark panel behind it that starts at the same height
