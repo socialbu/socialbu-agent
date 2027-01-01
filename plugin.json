@@ -10,6 +10,7 @@
   },
   "homepage": "https://socialbu.com/mcp-server",
   "repository": "https://github.com/socialbu/socialbu-agent",
+  "license": "MIT",
   "keywords": ["socialbu", "social-media", "scheduling", "publishing", "analytics", "automation", "mcp"],
   "extensions": {
     "com.openai": {
